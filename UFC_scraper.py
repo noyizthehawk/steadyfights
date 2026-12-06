@@ -6,6 +6,8 @@ import time
 import hashlib
 import re
 from urllib.parse import urlparse
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 # One session shared across all requests so the anti-bot clearance cookie
 # (set after solving the proof-of-work challenge) persists for the whole run.
@@ -13,6 +15,18 @@ _session = requests.Session()
 _session.headers.update({
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
 })
+# ufcstats sometimes resets connections from CI runners; retry with backoff
+# (2s, 4s, 8s, 16s, 32s) instead of failing the whole refresh on one reset.
+_retry = Retry(total=5, connect=5, read=5, backoff_factor=2,
+               status_forcelist=[429, 500, 502, 503, 504], allowed_methods=None)
+_session.mount('https://', HTTPAdapter(max_retries=_retry))
+_session.mount('http://', HTTPAdapter(max_retries=_retry))
+
+
+def _canonical(url):
+    """ufcstats 301s http://ufcstats.com -> https://www.ufcstats.com; go there
+    directly to skip two redirect hops (each a fresh connection that can reset)."""
+    return re.sub(r'^https?://(www\.)?ufcstats\.com', 'https://www.ufcstats.com', url)
 
 
 def _solve_challenge(url, html):
@@ -46,6 +60,7 @@ def _solve_challenge(url, html):
 
 def cached_request(url):
     """GET wrapper that transparently solves the anti-bot challenge if served."""
+    url = _canonical(url)
     response = _session.get(url)
     if 'Checking your browser' in response.text and _solve_challenge(response.url, response.text):
         response = _session.get(url)  # retry now that we hold the cookie
