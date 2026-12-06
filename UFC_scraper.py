@@ -20,12 +20,14 @@ def _solve_challenge(url, html):
     sha256(f"{nonce}:{n}") starts with `difficulty` hex zeros, POST it to /__c
     to get the clearance cookie, then return True so the caller can retry."""
     m_nonce = re.search(r'nonce="([0-9a-f]+)"', html)
-    m_target = re.search(r'target=new Array\((\d+)\+1\)', html)
-    if not (m_nonce and m_target):
+    # Two known formats: target=new Array(N+1).join('0')  and  target="00"
+    m_array = re.search(r'target=new Array\((\d+)\+1\)', html)
+    m_literal = re.search(r'target\s*=\s*"(0+)"', html)
+    if not m_nonce or not (m_array or m_literal):
         return False
 
     nonce = m_nonce.group(1)
-    difficulty = int(m_target.group(1))
+    difficulty = int(m_array.group(1)) if m_array else len(m_literal.group(1))
     target = '0' * difficulty
 
     n = 0
@@ -45,8 +47,10 @@ def _solve_challenge(url, html):
 def cached_request(url):
     """GET wrapper that transparently solves the anti-bot challenge if served."""
     response = _session.get(url)
-    if 'Checking your browser' in response.text and _solve_challenge(url, response.text):
+    if 'Checking your browser' in response.text and _solve_challenge(response.url, response.text):
         response = _session.get(url)  # retry now that we hold the cookie
+    if 'Checking your browser' in response.text:
+        raise RuntimeError(f'ufcstats anti-bot challenge not solved for {url}; the challenge format may have changed')
     time.sleep(1)
     return response.text
 
