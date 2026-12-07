@@ -5,7 +5,7 @@ from datetime import datetime
 import time
 import hashlib
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -25,7 +25,10 @@ _session.mount('http://', HTTPAdapter(max_retries=_retry))
 
 def _canonical(url):
     """ufcstats 301s http://ufcstats.com -> https://www.ufcstats.com; go there
-    directly to skip two redirect hops (each a fresh connection that can reset)."""
+    directly to skip two redirect hops (each a fresh connection that can reset).
+    Also resolves the relative links (/event-details/..., /fight-details/...)
+    ufcstats started serving in Dec 2026."""
+    url = urljoin('https://www.ufcstats.com/', url)
     return re.sub(r'^https?://(www\.)?ufcstats\.com', 'https://www.ufcstats.com', url)
 
 
@@ -348,8 +351,9 @@ def scrape_new_fights(csv_path, output_path=None):
                     continue
 
                 fight_info = get_fights_data(cells)
-                fight_id = fight_row['data-link'].split('/')[-1]
-                fight_details_link = fight_row['data-link']
+                # ufcstats renamed data-link -> data-href (Dec 2026); accept both
+                fight_details_link = fight_row.get('data-href') or fight_row['data-link']
+                fight_id = fight_details_link.split('/')[-1]
 
                 fight_details_html = cached_request(fight_details_link)
                 fight_dict = parse_fight_details(fight_details_html)
@@ -399,6 +403,10 @@ def scrape_new_fights(csv_path, output_path=None):
                 continue
 
     if not fights_list:
+        if new_events:
+            # New events exist but every fight failed: almost certainly a site
+            # markup change. Fail the run instead of "succeeding" with no data.
+            raise RuntimeError(f"{len(new_events)} new event(s) found but 0 fights scraped; see errors above")
         print("\nNo new fights scraped")
         return
 
