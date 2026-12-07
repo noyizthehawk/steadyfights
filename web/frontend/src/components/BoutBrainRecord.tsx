@@ -28,9 +28,9 @@ export function BoutBrainRecord({ heading }: { heading?: React.ReactNode }) {
     <div className="overflow-hidden rounded-xl border border-zinc-800 bg-black">
       <Numbers record={record} />
       {/* the score's climb, band by band — the selling point, compact */}
-      <div className="border-t border-zinc-900 px-4 py-3">
+      <div className="border-t border-zinc-900 px-5 py-4">
         <div
-          className="mb-2 text-[11px] italic text-zinc-400"
+          className="mb-3 text-[11px] italic text-zinc-400"
           style={{ fontFamily: "var(--font-rundown)" }}
         >
           The surer it is, the more it's right
@@ -39,7 +39,7 @@ export function BoutBrainRecord({ heading }: { heading?: React.ReactNode }) {
       </div>
       <Feed picks={record.picks} />
       {/* to the full record: the app's dot, words under it */}
-      <div className="flex justify-end border-t border-zinc-900 px-4 py-2.5">
+      <div className="flex justify-end border-t border-zinc-900 px-5 py-3">
         <DotLink to="/bout-brain/record" label="Every pick" />
       </div>
     </div>
@@ -88,14 +88,8 @@ function Numbers({ record }: { record: RecordData }) {
     : stages[Math.min(stages.length - 1, Math.floor(progress * stages.length))];
 
   return (
-    <div className="p-4">
-      {/* the hook in words, then the number behind it */}
-      {sure.accuracy !== null && (
-        <div className="mb-2 text-sm italic leading-snug text-zinc-200" style={{ fontFamily: "var(--font-rundown)" }}>
-          When Bout Brain is confident, it's right{" "}
-          <span className="font-semibold not-italic text-emerald-400">{inWords(sure.accuracy)}</span>.
-        </div>
-      )}
+    <div className="p-5">
+      {/* the number first, the hook under it, the overall rate in plain sight */}
       <div
         className="text-3xl leading-none text-white tabular-nums"
         style={{ fontFamily: "var(--font-display)" }}
@@ -104,26 +98,27 @@ function Numbers({ record }: { record: RecordData }) {
         {(headline * ease(progress)).toFixed(1)}
         <span className="text-[#d33a2c]">%</span>
       </div>
-      <div className="mt-2 text-xs italic text-zinc-500" style={{ fontFamily: "var(--font-rundown)" }}>
-        {sure.accuracy !== null
-          ? `on its 70+ picks (${fmt(sure.fights)} past fights it never trained on)`
-          : `right on ${fmt(record.fights)} past fights it never trained on`}
+      <div className="mt-3 text-sm italic leading-snug text-zinc-200" style={{ fontFamily: "var(--font-rundown)" }}>
+        {sure.accuracy !== null ? (
+          <>
+            When it's confident, it's right{" "}
+            <span className="font-semibold not-italic text-emerald-400">{inWords(sure.accuracy)}</span>.
+          </>
+        ) : (
+          `Right on ${fmt(record.fights)} past fights it never trained on.`
+        )}
       </div>
-      {/* the overall rate, in plain sight but not the headline */}
       {sure.accuracy !== null && (
-        <div className="mt-1 text-[11px] text-zinc-600">
-          Every pick: {record.accuracy}% across {fmt(record.fights)} fights
+        <div className="mt-1 text-[11px] text-zinc-500" title={`70+ picks: ${fmt(sure.fights)} fights it never trained on`}>
+          {record.accuracy}% on every pick, {fmt(record.fights)} fights
         </div>
       )}
-      <div className="mt-2 text-xs italic text-zinc-500" style={{ fontFamily: "var(--font-rundown)" }}>
-        We are the best and most honest model on the market.
-      </div>
 
       {/* "ingesting": a hairline filling with the count, and what it's on */}
-      <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-zinc-800" aria-hidden>
+      <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-zinc-800" aria-hidden>
         <div className="h-full bg-[#d33a2c]" style={{ width: `${progress * 100}%` }} />
       </div>
-      <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[10px] text-zinc-500" aria-hidden>
+      <div className="mt-2 flex items-center gap-1.5 font-mono text-[10px] text-zinc-500" aria-hidden>
         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${done ? "bg-emerald-500" : "animate-pulse bg-[#d33a2c]"}`} />
         {stage}
         {!done && "…"}
@@ -148,13 +143,13 @@ function Feed({ picks }: { picks: BoutBrainPick[] }) {
   return (
     <div className="relative border-t border-zinc-900 bg-zinc-950">
       <ul
-        className="m-0 h-56 list-none overflow-y-auto overscroll-contain p-0 py-1 font-mono text-[10.5px]"
+        className="m-0 h-52 list-none overflow-y-auto overscroll-contain p-0 py-1.5 font-mono text-[11px]"
         aria-label="Bout Brain's latest past picks"
       >
         {picks.map((p, i) => (
           <li
             key={i}
-            className="bb-row-in flex items-center gap-2 px-4 py-1.5"
+            className="bb-row-in flex items-center gap-2.5 px-5 py-2"
             // one after another, as if being read in
             style={{ animationDelay: `${300 + Math.min(i, STREAMED_ROWS) * 90}ms` }}
             title={`${p.event} · ${p.fighter_a} vs ${p.fighter_b} · picked ${p.pick} (${p.confidence}%) · ${p.winner} won`}
