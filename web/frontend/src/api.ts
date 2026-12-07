@@ -338,7 +338,7 @@ export type Totw = { week_start: string; week_end: string; events: string[]; tea
 
 export async function getTotw(): Promise<Totw | null> {
   const res = await fetch(`${BASE_URL}/api/totw`);
-  if (!res.ok) throw new Error("Could not load Team of the Week");
+  if (!res.ok) throw new Error("Could not load Fighters of the Week");
   const data: { totw: Totw | null } = await res.json();
   return data.totw;
 }

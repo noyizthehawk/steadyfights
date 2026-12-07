@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getTotw, type Totw, type TotwPlayer } from "../api";
 
-/** Team of the Week: the newest week's five best performances (win or lose),
+/** Fighters of the Week: the newest week's five best performances (win or lose),
  *  as black-and-gold FIFA-style cards. The big number is the fighter's CAREER
  *  score, with the arrow showing how much that one fight moved it. */
 
@@ -79,7 +79,7 @@ function TotwCard({ p }: { p: TotwPlayer }) {
       <div className="absolute left-3.5 top-3.5 z-10 flex flex-col items-start gap-1.5">
         <span className="text-[26px] leading-none" style={{ ...DISPLAY, color: GOLD }}>{p.career_score}</span>
         <Delta value={p.career_delta} />
-        <span className="text-[7px]" style={{ ...DISPLAY, color: GOLD }}>TOTW</span>
+        <span className="text-[7px]" style={{ ...DISPLAY, color: GOLD }}>FOTW</span>
         {p.flag_url && (
           <img src={p.flag_url} alt={p.country ?? ""} title={p.country ?? undefined} className="mt-0.5 h-3 w-auto" />
         )}
@@ -117,7 +117,7 @@ export function TeamOfTheWeek() {
     <section className="mx-auto max-w-6xl pb-12 text-left">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="!m-0 !text-[12px] !leading-none sm:!text-[13px]" style={{ ...DISPLAY, color: GOLD }}>
-          TEAM OF THE WEEK
+          FIGHTERS OF THE WEEK
         </h2>
         <span className="text-xs italic text-zinc-500" style={RUNDOWN}>
           {events} · {week}
