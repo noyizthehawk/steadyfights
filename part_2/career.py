@@ -282,6 +282,10 @@ _LEVEL_ERRATIC = {
 # how many standard errors the gap must clear before it counts as a trend
 _TREND_T = 1.5
 
+# Rise in mean Opp Str (last 5 vs before) that counts as a real step up in
+# competition: roughly the 80th percentile of that rise across all careers.
+_OPP_STEP_UP = 0.04
+
 _TRAJECTORY = {
     "rising": (
         "On a tear right now, getting better the harder the fights get",
@@ -916,7 +920,20 @@ def career_summary_api(fighter):
         if t_stat >= _TREND_T:
             bucket, table = ("rising" if improvement > 5 else "improving"), _TRAJECTORY
         elif t_stat <= -_TREND_T:
-            bucket, table = "declining", _TRAJECTORY
+            # A dip that comes with a clear step up in opposition, while still
+            # winning most of the recent run, is a fighter testing himself at a
+            # higher level, not one on the slide. Ian Garry went 3-2 against
+            # Rakhmonov, Prates, Muhammad, Makhachev and Amosov and read as
+            # "deep in the trenches". The win guard keeps genuine slides
+            # (Burns 0-5, Miocic, Usman) in "declining" despite their tougher
+            # schedules.
+            opp_jump = recent["Opp Str"].mean() - earlier["Opp Str"].mean()
+            recent_wins = int(recent["win(1)/loss(0)"].sum())
+            if opp_jump >= _OPP_STEP_UP and recent_wins >= 3:
+                bucket = "steady"
+            else:
+                bucket = "declining"
+            table = _TRAJECTORY
         else:
             # no meaningful trend — say what level they held instead, and pick
             # the wording by whether they were actually steady or merely noisy.
