@@ -10,6 +10,7 @@ import EventComments from "../components/EventComments";
 import { FighterTags, ScoreChip } from "../components/FighterTags";
 import { AskBoutBrain } from "../components/AskBoutBrain";
 import { SharePicks } from "../components/SharePicks";
+import { CardMeterPanel } from "../components/CardMeter";
 
 export default function EventDetailPage() {
    //slug from route
@@ -130,6 +131,9 @@ export default function EventDetailPage() {
                     the first thing you see on a phone; order-1 from lg so it
                     takes the left column on desktop. */}
                 <aside className="order-2 lg:order-1 lg:w-96 lg:shrink-0">
+                    {/* Bout Brain's read on the card sits above the war room,
+                        so it never pushes the fights down */}
+                    <CardMeterPanel eventId={event.id} />
                     <EventComments eventId={event.id} />
                 </aside>
 

@@ -2,7 +2,7 @@
  *  italic, hung off the red rule — the same caption as the room and fighter
  *  tiles. Divs, not <h2>/<p>: index.css styles those outside any @layer, which
  *  would override the margins and sizes here. */
-export function EventCaption({ title, date }: { title: string; date: number }) {
+export function EventCaption({ title, date, extra }: { title: string; date: number; extra?: React.ReactNode }) {
     return (
         <div className="mt-3 border-l-2 border-[#d33a2c] pl-3">
             <div
@@ -22,6 +22,7 @@ export function EventCaption({ title, date }: { title: string; date: number }) {
                     year: "numeric",
                 })}
             </div>
+            {extra && <div className="mt-1 text-[11px]">{extra}</div>}
         </div>
     );
 }

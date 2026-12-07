@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getUpcomingEvents } from "../api";
 import type { UFCEvent } from "../api";
 import { QuickPredictCard } from "./QuickPredictCard";
+import { CardMeterLabel, CardMeterRing } from "./CardMeter";
 
 type Props = {
   /** every fighter name the model knows, from /api/fighters */
@@ -101,8 +102,12 @@ export function UpcomingPredictions({ known, paywalled, onFreeLeft, onPaywall }:
                     })}
                     {" · "}
                     {e.fights.length} fight{e.fights.length === 1 ? "" : "s"}
+                    {/* the ring's meaning in words; hidden until the card has a verdict */}
+                    <CardMeterLabel eventId={e.id} className="ml-2" />
                   </div>
                 </div>
+                {/* Bout Brain's read on the whole card, totals only */}
+                <CardMeterRing eventId={e.id} size={26} />
               </div>
             </button>
 

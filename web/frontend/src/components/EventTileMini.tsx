@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { UFCEvent } from "../api";
 import { eventPhase } from "../lib/lock";
 import { EventPoster } from "./EventPoster";
+import { CardMeterRing } from "./CardMeter";
 
 
 // `highlight` = this is the immediate next event → pulsing red glow.
@@ -26,6 +27,8 @@ export function EventTileMini({ event, highlight = false }: { event: UFCEvent; h
                     </span>
                 )}
                 <EventPoster src={event.poster} alt={event.title} className="h-full w-full object-cover" />
+                {/* Bout Brain's read on the card: totals only, never the picks */}
+                <CardMeterRing eventId={event.id} size={22} className="absolute bottom-1.5 right-1.5 z-10" />
             </div>
             <p
                 className="mt-2 break-words text-center text-[9px] leading-tight text-zinc-400"

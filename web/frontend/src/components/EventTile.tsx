@@ -3,6 +3,7 @@ import { UFCEvent } from "../api";
 import { eventPhase } from "../lib/lock";
 import { EventCaption } from "./EventCaption";
 import { EventPoster } from "./EventPoster";
+import { CardMeterLabel, CardMeterRing } from "./CardMeter";
 
 
 export function EventTile({ event }: { event: UFCEvent }) {
@@ -33,8 +34,10 @@ export function EventTile({ event }: { event: UFCEvent }) {
                     </span>
                 )}
                 <EventPoster src={event.poster} alt={event.title} className="h-full w-full object-cover" />
+                {/* Bout Brain's read on the card: totals only, never the picks */}
+                <CardMeterRing eventId={event.id} size={26} className="absolute bottom-2 right-2 z-10" />
             </div>
-            <EventCaption title={event.title} date={event.date} />
+            <EventCaption title={event.title} date={event.date} extra={<CardMeterLabel eventId={event.id} />} />
         </Link>
     );
 }

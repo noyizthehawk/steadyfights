@@ -1313,3 +1313,35 @@ export async function askBout(fighterA: string, fighterB: string, question: stri
 export function eventPosterUrl(eventId: number): string {
   return `${BASE_URL}/api/events/${eventId}/poster`;
 }
+
+/** Bout Brain's confidence across one upcoming card: totals only, never the
+ *  picks themselves (those are the paid product). tier is null while the card
+ *  has fewer than 5 bouts it can rate. */
+export type CardMeter = {
+  event_id: number;
+  total: number;          // live bouts on the card
+  rated: number;          // bouts the model could score (debuts can't be)
+  average: number | null; // mean confidence across rated bouts, 50 to 100
+  high: number;           // 70+ picks
+  mid: number;            // 60 to 69
+  low: number;            // under 60
+  tier: "high" | "mixed" | "chaos" | null;
+  high_record: number | null; // how 70+ picks have done on the record, %
+};
+
+// one request shared by every meter on the page
+let cardMetersPromise: Promise<Record<number, CardMeter>> | null = null;
+
+export function getCardMeters(): Promise<Record<number, CardMeter>> {
+  cardMetersPromise ??= fetch(`${BASE_URL}/api/bout-brain/cards`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Could not load card confidence");
+      return res.json() as Promise<{ cards: CardMeter[] }>;
+    })
+    .then((d) => Object.fromEntries(d.cards.map((c) => [c.event_id, c])))
+    .catch((e) => {
+      cardMetersPromise = null; // let the next page try again
+      throw e;
+    });
+  return cardMetersPromise;
+}

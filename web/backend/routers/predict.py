@@ -1,13 +1,17 @@
 """Fighter + prediction endpoints: list fighters, career summaries, top careers,
 and the head-to-head prediction itself."""
+import hashlib
+import json
 import math
 import time
 
 from fastapi import APIRouter, Depends, HTTPException
+from redis import RedisError
 from sqlalchemy import or_
 
 from ..dependencies import get_curr_user, DBDep, rate_limit_user
 from ..models import User, UFCFight, UFCEvent
+from ..redis_client import redis_client
 from ..schemas import PredictRequest, DreamRequest, BoutAskRequest
 from .events import upcoming_events
 from part_2 import Prediction_model as model
@@ -233,6 +237,104 @@ def bout_brain_picks():
     b = model.backtest
     return {k: b[k] for k in ("accuracy", "fights", "events", "trained_on", "from", "to",
                               "confident", "bands", "by_event")}
+
+
+CARD_METER_TTL = 3600          # a card only changes when bouts are added or dropped
+HIGH_CONFIDENCE = 70           # same cut as the record's "confident" picks
+HIGH_EDGE_PICKS = 3            # this many 70+ picks makes a green card
+CHAOS_SHARE = 0.6              # this share of picks under 60 makes a chaos card
+MIN_RATED = 5                  # fewer rated bouts than this: too early for a verdict
+# Checked on the 145 full cards in the record: green 35 (24%), mixed 89,
+# chaos 21 (14%). Chaos cards really were harder, 57% right against 65%
+# elsewhere; at a 50% share, 46% of cards read "chaos" and the label meant nothing.
+
+
+def _card_bouts(event) -> list:
+    """The card's live bouts, one per fighter. A withdrawal leaves the old bout
+    in the table as "cancelled", and a rebooked fighter can sit in two live
+    rows; only their newest booking counts (same rule as _card_fighters)."""
+    seen, bouts = set(), []
+    live = [f for f in event.fights if f.status != "cancelled" and f.fighter_a and f.fighter_b]
+    for fight in sorted(live, key=lambda f: f.id, reverse=True):
+        a, b = normalize_name(fight.fighter_a), normalize_name(fight.fighter_b)
+        if a in seen or b in seen:
+            continue
+        seen.update((a, b))
+        bouts.append(fight)
+    return bouts
+
+
+def _card_meter(event, known: set) -> dict:
+    """Bout Brain's confidence across one card, as totals only.
+
+    Per-fight picks are the paid product, so this never says WHO it picked:
+    just how sure it is, on average and band by band. Bouts with a fighter
+    the model has never seen (mostly UFC debuts) can't be scored and are left
+    out of the average rather than counted as coin flips; `rated` vs `total`
+    says how many that was."""
+    bouts = _card_bouts(event)
+    scores = []
+    for fight in bouts:
+        if fight.fighter_a in known and fight.fighter_b in known and fight.fighter_a != fight.fighter_b:
+            # rounded, like the record, so a "70" here is a "70" there
+            scores.append(round(model.predict_fight_api(fight.fighter_a, fight.fighter_b)["confidence"]))
+
+    high = sum(s >= HIGH_CONFIDENCE for s in scores)
+    mid = sum(60 <= s < HIGH_CONFIDENCE for s in scores)
+    low = sum(s < 60 for s in scores)
+    if len(scores) < MIN_RATED:
+        tier = None                # card still filling up
+    elif high >= HIGH_EDGE_PICKS:
+        tier = "high"
+    elif low >= CHAOS_SHARE * len(scores):
+        tier = "chaos"
+    else:
+        tier = "mixed"
+
+    confident = (model.backtest or {}).get("confident") or {}
+    return {
+        "event_id": event.id,
+        "total": len(bouts),
+        "rated": len(scores),
+        "average": round(sum(scores) / len(scores)) if scores else None,
+        "high": high,
+        "mid": mid,
+        "low": low,
+        "tier": tier,
+        # how the 70+ picks have done on the record, to sit next to the count
+        "high_record": confident.get("accuracy"),
+    }
+
+
+@router.get("/api/bout-brain/cards")
+def bout_brain_cards(db: DBDep):
+    """Public: a confidence meter for every upcoming card (see _card_meter).
+    Cached on the exact set of live bouts, so a booking change or a new model
+    gives a fresh read straight away instead of waiting out the TTL."""
+    events = upcoming_events(db, int(time.time()))
+    fingerprint = hashlib.sha1(json.dumps([
+        (model.backtest or {}).get("to"),
+        [(e.id, sorted((f.id, f.fighter_a, f.fighter_b, f.status) for f in e.fights)) for e in events],
+    ], default=str).encode()).hexdigest()[:16]
+    key = f"bb:cards:{fingerprint}"
+
+    if redis_client is not None:
+        try:
+            cached = redis_client.get(key)
+            if cached is not None:
+                return json.loads(cached)
+        except RedisError:
+            pass
+
+    known = set(model.list_fighters())
+    result = {"cards": [_card_meter(e, known) for e in events]}
+
+    if redis_client is not None:
+        try:
+            redis_client.set(key, json.dumps(result), ex=CARD_METER_TTL)
+        except RedisError:
+            pass
+    return result
 
 
 @router.get("/api/fighters")
