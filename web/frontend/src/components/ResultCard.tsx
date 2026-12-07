@@ -52,7 +52,7 @@ export function ResultCard({ result, showStyles = true, ask = false }: { result:
           <span aria-hidden className={`shrink-0 font-display text-[10px] ${picked.name}`}>
           </span>
           <div className="min-w-0 flex-1">
-            <div className={LABEL}>STEADYIQ PICK</div>
+            <div className={LABEL}>BOUT BRAIN PICK</div>
             <div className={`mt-1 truncate font-display text-xs max-sm:text-[10px] ${picked.name}`}>
               {result.pick}
             </div>

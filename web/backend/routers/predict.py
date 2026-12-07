@@ -264,20 +264,26 @@ def _card_bouts(event) -> list:
     return bouts
 
 
-def _card_meter(event, known: set) -> dict:
+def _card_meter(event, known: dict) -> dict:
     """Bout Brain's confidence across one card, as totals only.
 
     Per-fight picks are the paid product, so this never says WHO it picked:
     just how sure it is, on average and band by band. Bouts with a fighter
     the model has never seen (mostly UFC debuts) can't be scored and are left
     out of the average rather than counted as coin flips; `rated` vs `total`
-    says how many that was."""
+    says how many that was.
+
+    `known` maps normalize_name -> the model's spelling, because scraped cards
+    carry accents the model's ufcstats names don't ("Benoît Saint Denis" vs
+    "Benoit Saint Denis"); an exact match left whole main events unrated."""
     bouts = _card_bouts(event)
     scores = []
     for fight in bouts:
-        if fight.fighter_a in known and fight.fighter_b in known and fight.fighter_a != fight.fighter_b:
+        a = known.get(normalize_name(fight.fighter_a))
+        b = known.get(normalize_name(fight.fighter_b))
+        if a and b and a != b:
             # rounded, like the record, so a "70" here is a "70" there
-            scores.append(round(model.predict_fight_api(fight.fighter_a, fight.fighter_b)["confidence"]))
+            scores.append(round(model.predict_fight_api(a, b)["confidence"]))
 
     high = sum(s >= HIGH_CONFIDENCE for s in scores)
     mid = sum(60 <= s < HIGH_CONFIDENCE for s in scores)
@@ -326,7 +332,7 @@ def bout_brain_cards(db: DBDep):
         except RedisError:
             pass
 
-    known = set(model.list_fighters())
+    known = {normalize_name(n): n for n in model.list_fighters()}
     result = {"cards": [_card_meter(e, known) for e in events]}
 
     if redis_client is not None:
@@ -375,10 +381,13 @@ FREE_PREDICTION_LIMIT = 10
 @router.post("/api/predict")
 def predict(db: DBDep, req: PredictRequest, user: User = Depends(get_curr_user)):
     """Predict a matchup. Returns win probabilities, styles, and the pick and fighhter advantages"""
-    names = set(model.list_fighters())
-    if req.fighter_a not in names or req.fighter_b not in names:
+    # Scraped cards carry accents the model's ufcstats names don't
+    # ("Benoît Saint Denis" vs "Benoit Saint Denis"), so match ignoring them.
+    names = {normalize_name(n): n for n in model.list_fighters()}
+    a, b = names.get(normalize_name(req.fighter_a)), names.get(normalize_name(req.fighter_b))
+    if not a or not b:
         raise HTTPException(status_code=404, detail="One or both fighters not found.")
-    if req.fighter_a == req.fighter_b:
+    if a == b:
         raise HTTPException(status_code=400, detail="Pick two different fighters.")
     subscribed = user.subscription_status == "active"
     if not subscribed and user.free_predictions_used >= FREE_PREDICTION_LIMIT:
@@ -387,7 +396,13 @@ def predict(db: DBDep, req: PredictRequest, user: User = Depends(get_curr_user))
             detail="You've used your 10 free predictions — subscribe for unlimited.",
         )
 
-    result = model.predict_fight_api(req.fighter_a, req.fighter_b)
+    result = model.predict_fight_api(a, b)
+    # answer in the caller's spelling, so the UI's pick === fighter_a checks hold
+    back = {a: req.fighter_a, b: req.fighter_b}
+    for k in ("fighter_a", "fighter_b", "pick"):
+        result[k] = back.get(result[k], result[k])
+    for f in result.get("factors", []):
+        f["favors"] = back.get(f["favors"], f["favors"])
     #only successful predictions
     _charge(db, user, subscribed, result)
 

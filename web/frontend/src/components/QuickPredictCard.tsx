@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { predict, PaywallError } from "../api";
 import type { Bout, PredictResult } from "../api";
+import { normalizeName } from "../lib/names";
 
 // Same red/blue convention as ResultCard: fighter A red, fighter B blue, held
 // consistently across image glow, name and result bar. Kept as full literal
@@ -10,7 +11,8 @@ const B = { name: "text-blue-400", bar: "bg-blue-400", glow: "from-blue-400/25" 
 
 type Props = {
   fight: Bout;
-  /** names the model knows — a fight with an unseen fighter can't be predicted.
+  /** names the model knows, NORMALISED with normalizeName — a fight with an
+   *  unseen fighter can't be predicted.
    *  Optional: callers rendering a single card can skip the 2,747-name fetch and
    *  let the API's 404 surface as the error line instead. */
   known?: Set<string>;
@@ -26,7 +28,7 @@ export function QuickPredictCard({ fight, known, paywalled, onFreeLeft, onPaywal
   const [error, setError] = useState("");
 
 
-  const predictable = !known || (known.has(fight.fighter_a) && known.has(fight.fighter_b));
+  const predictable = !known || (known.has(normalizeName(fight.fighter_a)) && known.has(normalizeName(fight.fighter_b)));
   const pickedA = result?.pick === fight.fighter_a;
 
   async function run() {
@@ -81,7 +83,7 @@ export function QuickPredictCard({ fight, known, paywalled, onFreeLeft, onPaywal
               <span className={B.name}>{result.prob_b}%</span>
             </div>
             <div className="mt-2 border-t border-zinc-800 pt-2">
-              <div className="text-[9px] uppercase tracking-widest text-zinc-500">SteadyIQ pick</div>
+              <div className="text-[9px] uppercase tracking-widest text-zinc-500">Bout Brain pick</div>
               <div className="mt-1 flex items-baseline justify-between gap-2">
                 <span className={`truncate font-display text-[10px] ${pickedA ? A.name : B.name}`}>
                   {result.pick}

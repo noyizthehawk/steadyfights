@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getUpcomingEvents } from "../api";
 import type { UFCEvent } from "../api";
 import { QuickPredictCard } from "./QuickPredictCard";
+import { normalizeName } from "../lib/names";
 import { CardMeterLabel, CardMeterRing } from "./CardMeter";
 
 type Props = {
@@ -26,7 +27,8 @@ export function UpcomingPredictions({ known, paywalled, onFreeLeft, onPaywall }:
   }, []);
 
   // built once per render rather than per card — 42 fights x 2747 names otherwise
-  const knownSet = new Set(known);
+  // normalised, so accented card names match the model's spelling
+  const knownSet = new Set(known.map(normalizeName));
 
   function toggle(link: string) {
     setOpen((prev) => {
