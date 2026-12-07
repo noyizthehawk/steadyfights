@@ -240,6 +240,10 @@ def bout_brain_picks():
 
 
 CARD_METER_TTL = 3600          # a card only changes when bouts are added or dropped
+# Bump when _card_meter's logic changes: the cache key only sees bouts and the
+# model, so without this a deploy keeps serving the old code's numbers for up
+# to an hour (the accent fix did exactly that).
+CARD_METER_VERSION = 2
 HIGH_CONFIDENCE = 70           # same cut as the record's "confident" picks
 HIGH_EDGE_PICKS = 3            # this many 70+ picks makes a green card
 CHAOS_SHARE = 0.6              # this share of picks under 60 makes a chaos card
@@ -322,7 +326,7 @@ def bout_brain_cards(db: DBDep):
         (model.backtest or {}).get("to"),
         [(e.id, sorted((f.id, f.fighter_a, f.fighter_b, f.status) for f in e.fights)) for e in events],
     ], default=str).encode()).hexdigest()[:16]
-    key = f"bb:cards:{fingerprint}"
+    key = f"bb:cards:v{CARD_METER_VERSION}:{fingerprint}"
 
     if redis_client is not None:
         try:
