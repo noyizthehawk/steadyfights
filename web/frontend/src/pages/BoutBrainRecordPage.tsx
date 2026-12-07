@@ -371,17 +371,17 @@ function InfoSheet({ data, onClose }: { data: BoutBrainPicks; onClose: () => voi
           </button>
         </div>
         <div className="space-y-3 text-sm italic leading-relaxed text-zinc-400" style={RUNDOWN}>
-          <p className="m-0">
+          <div>
             Every decided fight from {month(data.from)} to {month(data.to)}. Bout Brain learned only from the{" "}
             {fmt(data.trained_on)} fights before these, so each pick was made blind.
-          </p>
-          <p className="m-0">
+          </div>
+          <div>
             Nothing is hand picked. Draws and no contests are left out; misses are not. The confidence rows add up
             to the whole record.
-          </p>
-          <p className="m-0">
+          </div>
+          <div>
             "Confident" means a score of 70 or more: how sure Bout Brain was of its pick before the fight.
-          </p>
+          </div>
         </div>
       </div>
     </div>

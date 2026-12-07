@@ -96,6 +96,7 @@ export function CardMeterLabel({ eventId, className = "" }: { eventId: number; c
 /** The full meter for an event page. */
 export function CardMeterPanel({ eventId }: { eventId: number }) {
   const meter = useMeter(eventId);
+  const [infoOpen, setInfoOpen] = useState(false);
   if (!meter || meter.average === null) return null;
 
   if (!meter.tier) {
@@ -110,21 +111,30 @@ export function CardMeterPanel({ eventId }: { eventId: number }) {
   const share = (n: number) => `${(n / meter.rated) * 100}%`;
   return (
     <section className="mb-6 rounded-xl border border-zinc-800 bg-black p-4">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <h3 className="m-0 flex items-center gap-2 text-[11px] uppercase leading-none" style={{ ...DISPLAY, color: t.colour }}>
           <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: t.colour, boxShadow: `0 0 0 3px ${t.colour}33` }} />
           {t.label}
         </h3>
-        <span className="text-[11px] text-zinc-500">
-          <span className="text-lg leading-none text-white tabular-nums" style={DISPLAY}>{meter.average}</span>
-          <span style={{ color: "#d33a2c" }}>%</span> avg
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-[11px] text-zinc-500">
+            <span className="text-lg leading-none text-white tabular-nums" style={DISPLAY}>{meter.average}</span>
+            <span style={{ color: "#d33a2c" }}>%</span> avg
+          </span>
+          {/* the explaining lives behind (i), same as the record page */}
+          <button
+            type="button"
+            onClick={() => setInfoOpen(true)}
+            aria-label="What is the card meter?"
+            className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-700 text-[12px] italic text-zinc-400 transition-colors hover:border-[#d33a2c] hover:text-white"
+            style={RUNDOWN}
+          >
+            i
+          </button>
+        </div>
       </div>
 
       <p className="m-0 mt-3 text-sm italic text-zinc-300" style={RUNDOWN}>{t.blurb}</p>
-      <p className="m-0 mt-1.5 text-xs text-zinc-500">
-        What's this? How sure Bout Brain is across the fights on this card. It never shows the picks.
-      </p>
 
       {/* how the card splits across the bands: 70+, 60s, under 60 */}
       <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-zinc-900" aria-hidden>
@@ -133,25 +143,74 @@ export function CardMeterPanel({ eventId }: { eventId: number }) {
         <span className="bg-zinc-600" style={{ width: share(meter.low) }} />
       </div>
       <div className="mt-2 flex justify-between text-[11px] tabular-nums text-zinc-500">
-        <span><span className="font-semibold text-emerald-400">{meter.high}</span> strong (70+)</span>
-        <span><span className="font-semibold text-amber-400">{meter.mid}</span> in the 60s</span>
-        <span><span className="font-semibold text-zinc-300">{meter.low}</span> under 60</span>
+        <span><span className="font-semibold text-emerald-400">{meter.high}</span> strong</span>
+        <span><span className="font-semibold text-amber-400">{meter.mid}</span> lean</span>
+        <span><span className="font-semibold text-zinc-300">{meter.low}</span> close</span>
       </div>
 
-      <p className="m-0 mt-3 text-xs italic leading-relaxed text-zinc-500" style={RUNDOWN}>
-        {meter.high > 0 && meter.high_record !== null && (
-          <>Picks at 70+ have been right {Math.round(meter.high_record)}% of the time. </>
-        )}
-        {meter.rated} of {meter.total} fights rated{meter.rated < meter.total ? ", debuts can't be scored yet" : ""}.
-      </p>
-      <div className="mt-3 flex items-end justify-between gap-3">
+      <div className="mt-4 flex items-end justify-between gap-3">
         <p className="m-0 text-sm font-semibold text-white">
-          {meter.high > 0
-            ? `${strongPicks(meter.high)} on this card. See which.`
-            : "See every pick on this card."}
+          {meter.high > 0 ? `${strongPicks(meter.high)} on this card. See which.` : "See every pick on this card."}
         </p>
         <DotLink to="/predictor" label="See the picks" />
       </div>
+
+      {infoOpen && <MeterInfo meter={meter} onClose={() => setInfoOpen(false)} />}
     </section>
+  );
+}
+
+/** Everything the panel used to say in small print, in a sheet: bottom sheet
+ *  on phones, centred card on wider screens (same as the record page's). */
+function MeterInfo({ meter, onClose }: { meter: Meter; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="What is the card meter?"
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-t-2xl border border-zinc-800 bg-black px-5 pb-8 pt-3 text-left sm:rounded-xl sm:pb-6"
+      >
+        <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-zinc-700 sm:hidden" />
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="m-0 border-l-2 border-[#d33a2c] pl-3 text-[11px] uppercase leading-relaxed text-white" style={DISPLAY}>
+            The card meter
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="cursor-pointer text-sm font-semibold"
+            style={{ color: "#d33a2c", ...RUNDOWN }}
+          >
+            Done
+          </button>
+        </div>
+        <div className="space-y-3 text-sm italic leading-relaxed text-zinc-400" style={RUNDOWN}>
+          <div>
+            How sure Bout Brain is across the fights on this card, on average. It never shows who it picked; that's
+            what the picks are for.
+          </div>
+          <div>
+            Strong means 70 or more, lean is the 60s, close is under 60.
+            {meter.high_record !== null && <> Strong picks have been right {Math.round(meter.high_record)}% of the time on fights it never trained on.</>}
+          </div>
+          <div>
+            High edge: 3 or more strong picks. Upset watch: most fights are close calls. Pick your spots: everything in
+            between.
+          </div>
+          <div>
+            {meter.rated} of {meter.total} fights rated.
+            {meter.rated < meter.total && " UFC debuts can't be scored until Bout Brain has seen them fight."}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
