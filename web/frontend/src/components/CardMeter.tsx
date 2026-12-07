@@ -6,17 +6,22 @@ import { DotLink } from "./DotLink";
  *  per-fight picks are the paid product, so this only ever shows totals.
  *
  *  Tiers (set server side, checked on the record's past cards):
- *  high  = 3+ picks at 70 or more
- *  chaos = 60%+ of picks under 60, the cards it historically does worst on
- *  mixed = everything else */
+ *  high  = 3+ picks at 70 or more            ("High edge")
+ *  chaos = 60%+ of picks under 60, the cards it historically does worst on ("Upset watch")
+ *  mixed = everything else                   ("Pick your spots") */
 
 const TIERS = {
+  // Same numbers, strongest honest reading first: a chaos card is where the
+  // upsets live (a selling point to fight fans), not "Bout Brain is lost".
   high: { label: "High edge", colour: "#4ade80", blurb: "Bout Brain has strong reads on this card." },
-  mixed: { label: "Mixed card", colour: "#fbbf24", blurb: "A few leans, not many sure things." },
-  chaos: { label: "Chaos card", colour: "#f97316", blurb: "Upset watch. Bout Brain is unsure on most of these." },
+  mixed: { label: "Pick your spots", colour: "#fbbf24", blurb: "A few reads worth backing. The rest are close calls." },
+  chaos: { label: "Upset watch", colour: "#f97316", blurb: "Bout Brain sees upsets on this card. Long shots live here." },
 } as const;
 
 const DISPLAY = { fontFamily: "var(--font-display)" };
+
+/** "1 strong pick" / "3 strong picks": a 70+ pick, said the way a fan would. */
+const strongPicks = (n: number) => `${n} strong pick${n === 1 ? "" : "s"}`;
 const RUNDOWN = { fontFamily: "var(--font-rundown)" };
 
 function useMeter(eventId: number): Meter | null {
@@ -70,7 +75,7 @@ export function CardMeterRing({ eventId, size = 30, className = "" }: { eventId:
   );
 }
 
-/** The tier in plain words, in its colour: "● Chaos card". Goes beside the
+/** The tier in plain words, in its colour: "● Upset watch · 1 strong pick". Goes beside the
  *  ring wherever there's room for text (poster captions, Bout Brain rows). */
 export function CardMeterLabel({ eventId, className = "" }: { eventId: number; className?: string }) {
   const meter = useMeter(eventId);
@@ -83,6 +88,7 @@ export function CardMeterLabel({ eventId, className = "" }: { eventId: number; c
     >
       <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: t.colour }} />
       <span className="font-semibold" style={{ color: t.colour }}>{t.label}</span>
+      {meter.high > 0 && <span className="text-zinc-400">· {strongPicks(meter.high)}</span>}
     </span>
   );
 }
@@ -127,7 +133,7 @@ export function CardMeterPanel({ eventId }: { eventId: number }) {
         <span className="bg-zinc-600" style={{ width: share(meter.low) }} />
       </div>
       <div className="mt-2 flex justify-between text-[11px] tabular-nums text-zinc-500">
-        <span><span className="font-semibold text-emerald-400">{meter.high}</span> at 70+</span>
+        <span><span className="font-semibold text-emerald-400">{meter.high}</span> strong (70+)</span>
         <span><span className="font-semibold text-amber-400">{meter.mid}</span> in the 60s</span>
         <span><span className="font-semibold text-zinc-300">{meter.low}</span> under 60</span>
       </div>
@@ -138,7 +144,12 @@ export function CardMeterPanel({ eventId }: { eventId: number }) {
         )}
         {meter.rated} of {meter.total} fights rated{meter.rated < meter.total ? ", debuts can't be scored yet" : ""}.
       </p>
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <p className="m-0 text-sm font-semibold text-white">
+          {meter.high > 0
+            ? `${strongPicks(meter.high)} on this card. See which.`
+            : "See every pick on this card."}
+        </p>
         <DotLink to="/predictor" label="See the picks" />
       </div>
     </section>
