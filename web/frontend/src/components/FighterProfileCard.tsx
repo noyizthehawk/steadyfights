@@ -2,6 +2,7 @@ import type { CareerSummary, Phase } from "../api";
 import { useState } from "react";
 import { NewsList } from "./NewsList";
 import { Ring, Bar, Figure, CareerScore, RING_RANGE } from "./Meters";
+import { ImageOr } from "./NoImage";
 
 // Card 2: career statistics (performance IQ, form, phases, news). Receives the
 // already-fetched summary from the page so both cards share one request.
@@ -49,14 +50,12 @@ export function FighterProfileCard({ summary }: { summary: CareerSummary }) {
                     {/* ufc.com serves a waist-up standing cutout, not a headshot, so
                         object-top is what actually frames the face. The PNGs are
                         transparent, hence the fill behind them or the circle vanishes. */}
-                    {summary.image_url && (
-                        <img
-                            src={summary.image_url}
-                            alt={summary.fighter}
-                            loading="lazy"
-                            className="h-12 w-12 shrink-0 rounded-full bg-zinc-800 object-cover object-top ring-1 ring-zinc-700 sm:h-14 sm:w-14"
-                        />
-                    )}
+                    <ImageOr
+                        src={summary.image_url}
+                        alt={summary.fighter}
+                        loading="lazy"
+                        className="h-12 w-12 shrink-0 rounded-full bg-zinc-800 object-cover object-top ring-1 ring-zinc-700 sm:h-14 sm:w-14"
+                    />
                 </div>
             </div>
 

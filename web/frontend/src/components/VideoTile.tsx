@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Video } from "../api";
+import { ImageOr } from "./NoImage";
 
 // Wide 16:9 carousel of prediction videos: slide through like the news tile
 // (arrows + dots), click a thumbnail to play it inline via YouTube's official
@@ -53,11 +54,7 @@ export function VideoTile({ videos }: { videos: Video[] }) {
                                 className="group relative block h-full w-full"
                                 aria-label={`Play: ${v.title}`}
                             >
-                                {v.thumbnail ? (
-                                    <img src={v.thumbnail} alt={v.title} className="h-full w-full object-cover" />
-                                ) : (
-                                    <div className="h-full w-full bg-zinc-800" />
-                                )}
+                                <ImageOr src={v.thumbnail} alt={v.title} className="h-full w-full object-cover" />
                                 {/* darken + play button */}
                                 <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/40" />
                                 <span className="absolute inset-0 flex items-center justify-center">

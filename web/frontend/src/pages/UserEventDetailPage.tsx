@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getUserEventCard, type EventCard } from "../api";
+import { ImageOr } from "../components/NoImage";
 
 // Ring around a fighter's avatar that encodes the pundit's pick + the outcome.
 // Position already shows WHICH corner they picked, so color is spent on state:
@@ -92,9 +93,7 @@ export default function UserEventDetailPage() {
                         >
                             {/* fighter A */}
                             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-                                {fight.img_a && (
-                                    <img src={fight.img_a} alt={fight.fighter_a} className={`h-11 w-11 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16 ${ringA}`} />
-                                )}
+                                <ImageOr src={fight.img_a} alt={fight.fighter_a} className={`h-11 w-11 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16 ${ringA}`} />
                                 <div className="min-w-0">
                                     <p className={`break-words text-sm font-semibold sm:text-base ${pickedA ? "text-white" : "text-zinc-400"}`}>
                                         {fight.fighter_a}
@@ -122,9 +121,7 @@ export default function UserEventDetailPage() {
                                         {fight.fighter_b}
                                     </p>
                                 </div>
-                                {fight.img_b && (
-                                    <img src={fight.img_b} alt={fight.fighter_b} className={`h-11 w-11 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16 ${ringB}`} />
-                                )}
+                                <ImageOr src={fight.img_b} alt={fight.fighter_b} className={`h-11 w-11 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16 ${ringB}`} />
                             </div>
                         </li>
                     );

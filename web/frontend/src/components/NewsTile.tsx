@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { NewsArticle } from "../api";
+import { ImageOr } from "./NoImage";
 
 
 export function NewsTile({ articles }: { articles: NewsArticle[] }) {
@@ -44,11 +45,7 @@ export function NewsTile({ articles }: { articles: NewsArticle[] }) {
                         rel="noopener noreferrer"
                         className="relative flex h-full w-full shrink-0 snap-start items-end overflow-hidden"
                     >
-                        {a.image ? (
-                            <img src={a.image} alt={a.title} className="absolute inset-0 h-full w-full object-cover" />
-                        ) : (
-                            <div className="absolute inset-0 bg-zinc-800" />
-                        )}
+                        <ImageOr src={a.image} alt={a.title} className="absolute inset-0 h-full w-full object-cover" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                         <div className="relative p-4 pb-8">
                             {a.source && (

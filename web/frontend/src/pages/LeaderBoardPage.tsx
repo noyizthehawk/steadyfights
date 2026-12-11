@@ -19,7 +19,7 @@ export default function LeaderboardPage() {
   return (
     <div className="page">
       <h1 className="mb-1 text-2xl font-bold text-white">Leaderboard</h1>
-      <p className="mb-6 text-sm text-zinc-400">Ranked by win rate over finished fights</p>
+      <p className="mb-6 text-sm text-zinc-400">Ranked by win rate over finished fights. Everyone starts on 5 of 10, so a hot week cannot beat a long run.</p>
 
       {error && <p className="error">{error}</p>}
 

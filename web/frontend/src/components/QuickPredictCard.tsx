@@ -2,6 +2,7 @@ import { useState } from "react";
 import { predict, PaywallError } from "../api";
 import type { Bout, PredictResult } from "../api";
 import { normalizeName } from "../lib/names";
+import { ImageOr } from "./NoImage";
 
 // Same red/blue convention as ResultCard: fighter A red, fighter B blue, held
 // consistently across image glow, name and result bar. Kept as full literal
@@ -51,11 +52,7 @@ export function QuickPredictCard({ fight, known, paywalled, onFreeLeft, onPaywal
       {/* the ufc.com asset is a transparent waist-up PNG, so object-bottom stands
           the fighter on the baseline and the glow reads as a floor light */}
       <div className={`relative flex h-28 w-full items-end justify-center overflow-hidden rounded-lg bg-gradient-to-t ${c.glow} to-transparent sm:h-32`}>
-        {img ? (
-          <img src={img} alt={name} loading="lazy" className="h-full w-full object-contain object-bottom" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-[10px] text-zinc-600">no image</div>
-        )}
+        <ImageOr src={img} alt={name} loading="lazy" className="h-full w-full object-contain object-bottom" />
       </div>
       <div className={`mt-2 w-full truncate px-1 font-display text-[10px] uppercase max-sm:text-[8px] ${c.name} ${align}`}>
         {name}

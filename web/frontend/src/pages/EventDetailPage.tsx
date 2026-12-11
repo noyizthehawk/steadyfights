@@ -11,6 +11,7 @@ import { FighterTags, ScoreChip } from "../components/FighterTags";
 import { AskBoutBrain } from "../components/AskBoutBrain";
 import { SharePicks } from "../components/SharePicks";
 import { CardMeterPanel } from "../components/CardMeter";
+import { ImageOr } from "../components/NoImage";
 
 export default function EventDetailPage() {
    //slug from route
@@ -161,11 +162,9 @@ export default function EventDetailPage() {
                             >
                                 {/* fighter a */}
                                 <div className="flex min-w-0 flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-3">
-                                    {fight.img_a && (
-                                        // shrink-0 keeps the box square — without it flex squeezes the
-                                        // width and object-cover crops a full-body sliver.
-                                        <img src={fight.img_a} alt={fight.fighter_a} className="h-14 w-14 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16" />
-                                    )}
+                                    {/* shrink-0 keeps the box square — without it flex squeezes the
+                                        width and object-cover crops a full-body sliver. */}
+                                    <ImageOr src={fight.img_a} alt={fight.fighter_a} className="h-14 w-14 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16" />
                                     {/* max-w-full: on a phone the column is items-center, which sizes
                                         this block to its text and lets a long name run past the card.
                                         The name wraps there instead; from sm up it truncates. */}
@@ -190,9 +189,7 @@ export default function EventDetailPage() {
 
                                 {/* fighter B */}
                                 <div className="flex min-w-0 flex-col items-center gap-2 sm:flex-row-reverse sm:items-center sm:gap-3">
-                                    {fight.img_b && (
-                                        <img src={fight.img_b} alt={fight.fighter_b} className="h-14 w-14 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16" />
-                                    )}
+                                    <ImageOr src={fight.img_b} alt={fight.fighter_b} className="h-14 w-14 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16" />
                                     <div className="min-w-0 max-w-full text-center sm:text-right">
                                         <FighterTags tag={tags[fight.fighter_b]} mirrored />
                                         <span className="flex items-center justify-center gap-1.5 sm:justify-end">

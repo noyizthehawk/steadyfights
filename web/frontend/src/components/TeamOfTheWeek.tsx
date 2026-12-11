@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getTotw, type Totw, type TotwPlayer } from "../api";
+import { ImageOr } from "./NoImage";
 
 /** Fighters of the Week: the newest week's five best performances (win or lose),
  *  as black-and-gold FIFA-style cards. The big number is the fighter's CAREER
@@ -10,11 +11,6 @@ const GOLD = "#ffd75e";
 const DISPLAY = { fontFamily: "var(--font-display)" } as const;
 const RUNDOWN = { fontFamily: "var(--font-rundown)" } as const;
 const MONO = { fontFamily: "var(--mono)" } as const;
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-}
 
 function Delta({ value, size = "text-[11px]" }: { value: number | null; size?: string }) {
   if (value === null) return <span className="text-[8px] text-zinc-400" style={DISPLAY}>NEW</span>;
@@ -65,13 +61,7 @@ function TotwCard({ p }: { p: TotwPlayer }) {
 
       {/* headshot, right-weighted; the only gradient seats it on the black */}
       <div className="absolute inset-x-0 top-0 h-[60%]">
-        {p.image_url ? (
-          <img src={p.image_url} alt="" loading="lazy" className="ml-auto h-full w-[80%] object-cover object-top" />
-        ) : (
-          <div className="flex h-full items-center justify-end pr-[20%] text-2xl text-zinc-800" style={DISPLAY} aria-hidden>
-            {initials(p.fighter)}
-          </div>
-        )}
+        <ImageOr src={p.image_url} alt="" loading="lazy" className="ml-auto h-full w-[80%] object-cover object-top" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,#000_100%)]" />
       </div>
 

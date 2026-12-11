@@ -3,12 +3,7 @@ import type { FighterCardData } from "../api";
 import { CareerScoreChip, ScoreDot } from "./FighterTags";
 import { Bar } from "./Meters";
 import { scaledStat } from "../lib/statScale";
-
-/** First letter of the first and last name: "Jon Jones" -> "JJ". */
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-}
+import { ImageOr } from "./NoImage";
 
 /** A fighter on the Fighters page: picture, name, the three overall cells, and
  *  one bar for whatever they do best.
@@ -30,22 +25,12 @@ export function FighterCard({ fighter, rank }: { fighter: FighterCardData; rank?
             so this is what sits behind them. object-top keeps the head in
             frame for both the upper-body event crops and full-body shots. */}
         <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_top,#3f1d1d_0%,#18181b_70%)] shadow-lg transition-transform duration-200 group-hover:scale-105">
-          {fighter.image_url ? (
-            <img
-              src={fighter.image_url}
-              alt={fighter.name}
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
-          ) : (
-            <div
-              className="flex h-full w-full items-center justify-center text-2xl text-zinc-600"
-              style={{ fontFamily: "var(--font-display)" }}
-              aria-hidden
-            >
-              {initials(fighter.name)}
-            </div>
-          )}
+          <ImageOr
+            src={fighter.image_url}
+            alt={fighter.name}
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
           {/* leaderboard position: flat dark chip, P2 like every other label */}
           {rank !== undefined && (
             <span

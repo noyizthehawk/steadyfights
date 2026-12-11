@@ -50,6 +50,11 @@ def compute_user_stats(db, user_id, event_id=None):
 
 
 POINTS_PER_CORRECT = 10  
+# Worldwide ranking: win rate shrunk toward a coin flip, as if everyone starts
+# 5 of 10. A hot 5/6 (83%) no longer outranks 12/17 (71%); the longer your
+# run, the closer your score is to your real win rate. Shown rate is raw.
+PRIOR_PICKS = 10
+PRIOR_RATE = 0.5
 
 
 def compute_leaderboard(db, user_ids=None, min_settled=3, group_id=None,
@@ -102,6 +107,7 @@ def compute_leaderboard(db, user_ids=None, min_settled=3, group_id=None,
             "correct": correct,
             "winrate": winrate,
             "points": correct * POINTS_PER_CORRECT,
+            "score": (correct + PRIOR_PICKS * PRIOR_RATE) / (settled + PRIOR_PICKS),
         })
 
     # sort the board
@@ -109,7 +115,7 @@ def compute_leaderboard(db, user_ids=None, min_settled=3, group_id=None,
         board.sort(key=lambda r: (r["points"], r["total_picks"]), reverse=True)
     else:
         board.sort(
-            key=lambda r: (r["winrate"] is not None, r["winrate"] or 0, r["total_picks"]),
+            key=lambda r: (r["score"], r["total_picks"]),
             reverse=True,
         )
     return board
