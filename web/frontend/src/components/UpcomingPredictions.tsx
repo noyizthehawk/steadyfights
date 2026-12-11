@@ -3,7 +3,7 @@ import { getUpcomingEvents } from "../api";
 import type { UFCEvent } from "../api";
 import { QuickPredictCard } from "./QuickPredictCard";
 import { normalizeName } from "../lib/names";
-import { CardMeterLabel, CardMeterRing } from "./CardMeter";
+import { CardMeterLabel, CardMeterBadge } from "./CardMeter";
 
 type Props = {
   /** every fighter name the model knows, from /api/fighters */
@@ -109,7 +109,7 @@ export function UpcomingPredictions({ known, paywalled, onFreeLeft, onPaywall }:
                   </div>
                 </div>
                 {/* Bout Brain's read on the whole card, totals only */}
-                <CardMeterRing eventId={e.id} size={26} />
+                <CardMeterBadge eventId={e.id} size={20} />
               </div>
             </button>
 

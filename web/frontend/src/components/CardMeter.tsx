@@ -5,24 +5,16 @@ import { DotLink } from "./DotLink";
 /** Bout Brain's read on a whole card, from its picks but without them: the
  *  per-fight picks are the paid product, so this only ever shows totals.
  *
- *  Tiers (set server side, checked on the record's past cards):
- *  high  = 3+ picks at 70 or more            ("High edge")
- *  chaos = 60%+ of picks under 60, the cards it historically does worst on ("Upset watch")
- *  mixed = everything else                   ("Pick your spots") */
+ *  It leads with one thing: how many STRONG picks (70+) the card has, as a
+ *  green star badge. A card with none shows nothing, so the meter never talks
+ *  a card down. (The server still sends a tier; the site doesn't show it.) */
 
-const TIERS = {
-  // Same numbers, strongest honest reading first: a chaos card is where the
-  // upsets live (a selling point to fight fans), not "Bout Brain is lost".
-  high: { label: "High edge", colour: "#4ade80", blurb: "Bout Brain has strong reads on this card." },
-  mixed: { label: "Pick your spots", colour: "#fbbf24", blurb: "A few reads worth backing. The rest are close calls." },
-  chaos: { label: "Upset watch", colour: "#f97316", blurb: "Bout Brain sees upsets on this card. Long shots live here." },
-} as const;
-
+const GREEN = "#22c55e";
 const DISPLAY = { fontFamily: "var(--font-display)" };
+const RUNDOWN = { fontFamily: "var(--font-rundown)" };
 
 /** "1 strong pick" / "3 strong picks": a 70+ pick, said the way a fan would. */
 const strongPicks = (n: number) => `${n} strong pick${n === 1 ? "" : "s"}`;
-const RUNDOWN = { fontFamily: "var(--font-rundown)" };
 
 function useMeter(eventId: number): Meter | null {
   const [meter, setMeter] = useState<Meter | null>(null);
@@ -35,60 +27,50 @@ function useMeter(eventId: number): Meter | null {
   return meter;
 }
 
-/** The record page's progress ring, for a card: filled to the card's average
- *  confidence, coloured by tier. No number inside: a bare "57" read like a
- *  rating out of 100, so the meaning goes in words next to it
- *  (CardMeterLabel). Sits on a dark disc so it reads on any poster. Hidden until the card has enough rated bouts for a
- *  verdict. */
-export function CardMeterRing({ eventId, size = 30, className = "" }: { eventId: number; size?: number; className?: string }) {
-  const meter = useMeter(eventId);
-  if (!meter?.tier || meter.average === null) return null;
-  const t = TIERS[meter.tier];
-  const stroke = size >= 34 ? 3.5 : 3;
-  const r = (size - stroke) / 2 - 1;
-  const c = 2 * Math.PI * r;
+/** The green circle with a star in it. */
+function Star({ size }: { size: number }) {
   return (
     <span
-      // positioned by the caller (absolute on posters); relative otherwise, so
-      // the svg inside always has a box to sit in. Never both: with the two
-      // classes together "relative" won and the ring fell below the poster.
-      className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}inline-flex shrink-0 items-center justify-center rounded-full bg-black/70 ${className}`}
-      style={{ width: size, height: size }}
-      title={`${t.label}: ${meter.average}% average confidence, ${meter.high} pick${meter.high === 1 ? "" : "s"} at 70+`}
-      aria-label={`Bout Brain card confidence: ${t.label}, ${meter.average}% average`}
-      role="img"
+      aria-hidden
+      className="inline-flex shrink-0 items-center justify-center rounded-full"
+      style={{ width: size, height: size, background: GREEN }}
     >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 -rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-zinc-800" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={`${(meter.average / 100) * c} ${c}`}
-          style={{ stroke: t.colour }}
-        />
+      <svg width={size * 0.62} height={size * 0.62} viewBox="0 0 24 24" fill="#000">
+        <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 5.9 20.6l1.3-6.6L2.3 9.4l6.6-.8z" />
       </svg>
     </span>
   );
 }
 
-/** The tier in plain words, in its colour: "● Upset watch · 1 strong pick". Goes beside the
- *  ring wherever there's room for text (poster captions, Bout Brain rows). */
-export function CardMeterLabel({ eventId, className = "" }: { eventId: number; className?: string }) {
+/** The poster badge: green star + the count, on a dark pill so it reads on
+ *  any artwork. Positioned by the caller. Nothing when there are no strong
+ *  picks. */
+export function CardMeterBadge({ eventId, size = 20, className = "" }: { eventId: number; size?: number; className?: string }) {
   const meter = useMeter(eventId);
-  if (!meter?.tier) return null;
-  const t = TIERS[meter.tier];
+  if (!meter || meter.high === 0) return null;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 not-italic ${className}`}
-      title={`Bout Brain is ${meter.average}% sure on average across this card`}
+      className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}inline-flex items-center gap-1 rounded-full bg-black/75 py-0.5 pl-0.5 pr-2 ${className}`}
+      title={`${strongPicks(meter.high)} on this card (Bout Brain 70+)`}
+      aria-label={`Bout Brain: ${strongPicks(meter.high)} on this card`}
+      role="img"
     >
-      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: t.colour }} />
-      <span className="font-semibold" style={{ color: t.colour }}>{t.label}</span>
-      {meter.high > 0 && <span className="text-zinc-400">· {strongPicks(meter.high)}</span>}
+      <Star size={size} />
+      <span className="leading-none text-white tabular-nums" style={{ ...DISPLAY, fontSize: Math.round(size * 0.45) }}>
+        {meter.high}
+      </span>
+    </span>
+  );
+}
+
+/** The count in words, for captions and rows: "★ 3 strong picks". */
+export function CardMeterLabel({ eventId, className = "" }: { eventId: number; className?: string }) {
+  const meter = useMeter(eventId);
+  if (!meter || meter.high === 0) return null;
+  return (
+    <span className={`inline-flex items-center gap-1.5 not-italic ${className}`}>
+      <Star size={12} />
+      <span className="font-semibold" style={{ color: GREEN }}>{strongPicks(meter.high)}</span>
     </span>
   );
 }
@@ -97,46 +79,44 @@ export function CardMeterLabel({ eventId, className = "" }: { eventId: number; c
 export function CardMeterPanel({ eventId }: { eventId: number }) {
   const meter = useMeter(eventId);
   const [infoOpen, setInfoOpen] = useState(false);
-  if (!meter || meter.average === null) return null;
+  if (!meter || meter.rated === 0) return null;
 
-  if (!meter.tier) {
-    return (
-      <p className="mb-6 mt-0 text-xs italic text-zinc-500" style={RUNDOWN}>
-        Bout Brain will rate this card once five of its fights are set.
-      </p>
-    );
-  }
-
-  const t = TIERS[meter.tier];
   const share = (n: number) => `${(n / meter.rated) * 100}%`;
   return (
-    <section className="mb-6 rounded-xl border border-zinc-800 bg-black p-4">
+    <section className="mb-6 rounded-xl border border-zinc-800 bg-black p-4 text-left">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="m-0 flex items-center gap-2 text-[11px] uppercase leading-none" style={{ ...DISPLAY, color: t.colour }}>
-          <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: t.colour, boxShadow: `0 0 0 3px ${t.colour}33` }} />
-          {t.label}
+        <h3
+          className="m-0 flex items-center gap-2 text-[11px] uppercase leading-none"
+          style={{ ...DISPLAY, color: meter.high > 0 ? GREEN : "#fff" }}
+        >
+          {meter.high > 0 ? (
+            <>
+              <Star size={18} />
+              {strongPicks(meter.high)}
+            </>
+          ) : (
+            <span className="border-l-2 border-[#d33a2c] pl-3 leading-relaxed">Bout Brain's read</span>
+          )}
         </h3>
-        <div className="flex items-center gap-3">
-          <span className="text-[11px] text-zinc-500">
-            <span className="text-lg leading-none text-white tabular-nums" style={DISPLAY}>{meter.average}</span>
-            <span style={{ color: "#d33a2c" }}>%</span> avg
-          </span>
-          {/* the explaining lives behind (i), same as the record page */}
-          <button
-            type="button"
-            onClick={() => setInfoOpen(true)}
-            aria-label="What is the card meter?"
-            className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-700 text-[12px] italic text-zinc-400 transition-colors hover:border-[#d33a2c] hover:text-white"
-            style={RUNDOWN}
-          >
-            i
-          </button>
-        </div>
+        {/* the explaining lives behind (i), same as the record page */}
+        <button
+          type="button"
+          onClick={() => setInfoOpen(true)}
+          aria-label="What is this?"
+          className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-700 text-[12px] italic text-zinc-400 transition-colors hover:border-[#d33a2c] hover:text-white"
+          style={RUNDOWN}
+        >
+          i
+        </button>
       </div>
 
-      <p className="m-0 mt-3 text-sm italic text-zinc-300" style={RUNDOWN}>{t.blurb}</p>
+      {meter.high > 0 && meter.high_record !== null && (
+        <div className="mt-3 text-sm italic text-zinc-300" style={RUNDOWN}>
+          Bout Brain's strong picks have been right {Math.round(meter.high_record)}% of the time.
+        </div>
+      )}
 
-      {/* how the card splits across the bands: 70+, 60s, under 60 */}
+      {/* how the card splits: strong (70+), lean (60s), close (under 60) */}
       <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-zinc-900" aria-hidden>
         <span className="bg-emerald-500" style={{ width: share(meter.high) }} />
         <span className="bg-amber-500" style={{ width: share(meter.mid) }} />
@@ -149,9 +129,9 @@ export function CardMeterPanel({ eventId }: { eventId: number }) {
       </div>
 
       <div className="mt-4 flex items-end justify-between gap-3">
-        <p className="m-0 text-sm font-semibold text-white">
-          {meter.high > 0 ? `${strongPicks(meter.high)} on this card. See which.` : "See every pick on this card."}
-        </p>
+        <div className="text-sm font-semibold text-white">
+          {meter.high > 0 ? "See which." : "See every pick on this card."}
+        </div>
         <DotLink to="/predictor" label="See the picks" />
       </div>
 
@@ -174,14 +154,14 @@ function MeterInfo({ meter, onClose }: { meter: Meter; onClose: () => void }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="What is the card meter?"
+        aria-label="What is this?"
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-t-2xl border border-zinc-800 bg-black px-5 pb-8 pt-3 text-left sm:rounded-xl sm:pb-6"
       >
         <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-zinc-700 sm:hidden" />
         <div className="mb-3 flex items-center justify-between">
           <h3 className="m-0 border-l-2 border-[#d33a2c] pl-3 text-[11px] uppercase leading-relaxed text-white" style={DISPLAY}>
-            The card meter
+            Strong picks
           </h3>
           <button
             type="button"
@@ -194,16 +174,12 @@ function MeterInfo({ meter, onClose }: { meter: Meter; onClose: () => void }) {
         </div>
         <div className="space-y-3 text-sm italic leading-relaxed text-zinc-400" style={RUNDOWN}>
           <div>
-            How sure Bout Brain is across the fights on this card, on average. It never shows who it picked; that's
+            How many fights on this card Bout Brain is 70% or more sure about. It never shows who it picked; that's
             what the picks are for.
           </div>
           <div>
             Strong means 70 or more, lean is the 60s, close is under 60.
             {meter.high_record !== null && <> Strong picks have been right {Math.round(meter.high_record)}% of the time on fights it never trained on.</>}
-          </div>
-          <div>
-            High edge: 3 or more strong picks. Upset watch: most fights are close calls. Pick your spots: everything in
-            between.
           </div>
           <div>
             {meter.rated} of {meter.total} fights rated.
