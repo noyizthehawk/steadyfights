@@ -103,7 +103,7 @@ export function AskBoutBrain({ fighterA, fighterB, framed = true }: { fighterA: 
         <span className={LABEL}>Ask Bout Brain</span>
         {meta && (
           <span className="text-[10px] text-zinc-500" style={MONO}>
-            {meta.remaining}/{meta.limit} left today
+            {meta.remaining}/{meta.limit} {meta.subscribed ? "left today" : "free this week"}
           </span>
         )}
       </div>
@@ -158,7 +158,7 @@ export function AskBoutBrain({ fighterA, fighterB, framed = true }: { fighterA: 
             {paywall ||
               (meta?.subscribed
                 ? "That's your questions for today. Back tomorrow."
-                : "You're out of free questions today.")}
+                : "That's your free questions this week.")}
           </p>
           {!meta?.subscribed && (
             <button
@@ -168,7 +168,7 @@ export function AskBoutBrain({ fighterA, fighterB, framed = true }: { fighterA: 
               className="mt-2 rounded-md px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-black disabled:opacity-50"
               style={{ ...MONO, background: RED }}
             >
-              {subscribing ? "Redirecting…" : "Subscribe · 30 a day"}
+              {subscribing ? "Redirecting…" : `Subscribe · ${meta?.sub_limit ?? 10} a day`}
             </button>
           )}
         </div>

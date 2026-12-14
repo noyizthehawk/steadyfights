@@ -432,7 +432,9 @@ def bout_ask_meta(user: User = Depends(get_curr_user)):
     return {
         "suggested": bout_qa.SUGGESTED,
         "remaining": bout_qa.remaining(user.id, subscribed),
-        "limit": bout_qa.SUB_DAILY if subscribed else bout_qa.FREE_DAILY,
+        "limit": bout_qa.SUB_DAILY if subscribed else bout_qa.FREE_WEEKLY,
+        "period": "day" if subscribed else "week",
+        "sub_limit": bout_qa.SUB_DAILY,      # for the subscribe button's copy
         "subscribed": subscribed,
     }
 

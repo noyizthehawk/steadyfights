@@ -13,9 +13,11 @@ Cost controls, cheapest first:
   1. Answer cache (Redis, 7 days) keyed on the matchup + the normalised
      question. Chip questions ("who's taller?") are asked over and over and
      only ever cost one call per matchup.
-  2. Per-user daily allowance: FREE_DAILY for free accounts, SUB_DAILY for
-     Bout Brain subscribers.
-  3. A global daily ceiling, so a bug or a botnet can't run up the bill.
+  2. Per-user allowance: FREE_WEEKLY a week for free accounts (cards are
+     weekly), SUB_DAILY a day for Bout Brain subscribers.
+  3. A shared daily ceiling on FREE questions only, plus a much higher
+     runaway guard on everything. Subscribers are never turned away by a
+     shared cap.
 """
 import hashlib
 import json
@@ -40,9 +42,17 @@ log = logging.getLogger(__name__)
 # is bigger, in a sentence or two. ~$0.0006 per question.
 MODEL = "claude-haiku-5-5"
 
-FREE_DAILY = 3
+# Free accounts get a WEEKLY taste: cards are weekly, so 3 questions a week is
+# enough to try it on fight week and then meet the paywall.
+FREE_WEEKLY = 3
 SUB_DAILY = 30
-GLOBAL_DAILY = 5000          # ~$3/day worst case on Haiku
+# Shared daily ceiling on FREE questions only, so a flood of free accounts (or
+# a botnet signing up) can't run up the bill. Subscribers are never counted
+# against it: their questions are paid for, and a shared cap would start
+# turning paying users away as they grow.
+FREE_GLOBAL_DAILY = 5000     # ~$3/day worst case on Haiku
+# Runaway guard on everything (a bug or a loop), far above any real day.
+GLOBAL_DAILY = 200_000       # ~$120/day
 CACHE_TTL = 7 * 86400
 MAX_QUESTION_CHARS = 200
 
@@ -367,22 +377,34 @@ def _cache_key(a: str, b: str, q: str) -> str:
 # Counters live in Redis (shared across workers, survive restarts). With no
 # Redis (local dev) or a Redis blip they fall back to this process's memory,
 # so the allowance still counts down instead of silently going unlimited.
+# Every key ends in its period ("2026-12-14" or "2026-W51"), so a new day or
+# week is simply a new key.
 _mem_counts: dict[str, int] = {}
 
 
-def _incr(key: str) -> int:
+def _today() -> str:
+    return date.today().isoformat()
+
+
+def _this_week() -> str:
+    y, w, _ = date.today().isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def _incr(key: str, ttl: int = 172800) -> int:
     if redis_client is not None:
         try:
             n = redis_client.incr(key)
             if n == 1:
-                redis_client.expire(key, 172800)   # 2 days, self-clearing
+                redis_client.expire(key, ttl)   # self-clearing once the period is over
             return int(n)
         except RedisError:
             pass
-    if not key.endswith(date.today().isoformat()):
-        raise ValueError("counter keys must end with today's date")
-    # drop yesterday's keys so the dict can't grow forever
-    for k in [k for k in _mem_counts if not k.endswith(date.today().isoformat())]:
+    current = (_today(), _this_week())
+    if not key.endswith(current):
+        raise ValueError("counter keys must end with today's date or this week")
+    # drop past periods so the dict can't grow forever
+    for k in [k for k in _mem_counts if not k.endswith(current)]:
         del _mem_counts[k]
     _mem_counts[key] = _mem_counts.get(key, 0) + 1
     return _mem_counts[key]
@@ -397,27 +419,33 @@ def _get(key: str) -> int:
     return _mem_counts.get(key, 0)
 
 
-def _user_key(user_id: int) -> str:
-    return f"boutqa:user:{user_id}:{date.today().isoformat()}"
+def _user_key(user_id: int, subscribed: bool) -> str:
+    """Subscribers count per day, free accounts per week."""
+    period = _today() if subscribed else _this_week()
+    return f"boutqa:user:{user_id}:{period}"
 
 
 def _spend(user_id: int, subscribed: bool) -> int:
-    """Take one question from today's allowance and return how many are left.
+    """Take one question from the allowance and return how many are left.
     Raises AskError (402 free, 429 subscriber) once it's spent."""
-    limit = SUB_DAILY if subscribed else FREE_DAILY
-    if _incr(f"boutqa:global:{date.today().isoformat()}") > GLOBAL_DAILY:
+    if _incr(f"boutqa:global:{_today()}") > GLOBAL_DAILY:
         raise AskError(503, "Bout Brain is taking a breather. Try again tomorrow.")
-    used = _incr(_user_key(user_id))
-    if used > limit:
-        if subscribed:
+    if subscribed:
+        used = _incr(_user_key(user_id, True))
+        if used > SUB_DAILY:
             raise AskError(429, f"That's your {SUB_DAILY} questions for today. Back tomorrow.")
-        raise AskError(402, f"That's your {FREE_DAILY} free questions today. Subscribe to Bout Brain for {SUB_DAILY} a day.")
-    return limit - used
+        return SUB_DAILY - used
+    used = _incr(_user_key(user_id, False), ttl=8 * 86400)
+    if used > FREE_WEEKLY:
+        raise AskError(402, f"That's your {FREE_WEEKLY} free questions this week. Subscribe for {SUB_DAILY} a day.")
+    if _incr(f"boutqa:free:{_today()}") > FREE_GLOBAL_DAILY:
+        raise AskError(503, "Free questions are busy today. Subscribers can still ask.")
+    return FREE_WEEKLY - used
 
 
 def remaining(user_id: int, subscribed: bool) -> int:
-    limit = SUB_DAILY if subscribed else FREE_DAILY
-    return max(0, limit - _get(_user_key(user_id)))
+    limit = SUB_DAILY if subscribed else FREE_WEEKLY
+    return max(0, limit - _get(_user_key(user_id, subscribed)))
 
 
 def ask(fighter_a: str, fighter_b: str, question: str, user_id: int, subscribed: bool) -> dict:

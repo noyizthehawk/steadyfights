@@ -1271,6 +1271,8 @@ export type BoutAskMeta = {
   suggested: string[];
   remaining: number;
   limit: number;
+  period: "day" | "week";
+  sub_limit: number;
   subscribed: boolean;
 };
 
@@ -1299,7 +1301,7 @@ export async function askBout(fighterA: string, fighterB: string, question: stri
   if (res.status === 401) throw new AuthError("Not authenticated");
   if (res.status === 402) {
     const err = await res.json().catch(() => ({}));
-    throw new PaywallError(err.detail || "You're out of free questions today.");
+    throw new PaywallError(err.detail || "Out of free questions this week.");
   }
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

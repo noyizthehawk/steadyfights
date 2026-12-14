@@ -66,14 +66,24 @@ class FakeRedis:
         return self.d.get(k)
 
 
-def test_free_allowance_then_paywall(monkeypatch):
+def test_free_weekly_allowance_then_paywall(monkeypatch):
     monkeypatch.setattr(bout_qa, "redis_client", FakeRedis())
-    left = [bout_qa._spend(1, subscribed=False) for _ in range(bout_qa.FREE_DAILY)]
-    assert left == list(range(bout_qa.FREE_DAILY - 1, -1, -1))
+    left = [bout_qa._spend(1, subscribed=False) for _ in range(bout_qa.FREE_WEEKLY)]
+    assert left == list(range(bout_qa.FREE_WEEKLY - 1, -1, -1))
     with pytest.raises(bout_qa.AskError) as e:
         bout_qa._spend(1, subscribed=False)
     assert e.value.status == 402
     assert bout_qa.remaining(1, subscribed=False) == 0
+
+
+def test_free_global_cap_never_blocks_subscribers(monkeypatch):
+    monkeypatch.setattr(bout_qa, "redis_client", FakeRedis())
+    monkeypatch.setattr(bout_qa, "FREE_GLOBAL_DAILY", 1)
+    bout_qa._spend(1, subscribed=False)
+    with pytest.raises(bout_qa.AskError) as e:
+        bout_qa._spend(2, subscribed=False)     # second free account: cap hit
+    assert e.value.status == 503
+    assert bout_qa._spend(3, subscribed=True) == bout_qa.SUB_DAILY - 1
 
 
 def test_subscriber_gets_more_and_429_not_402(monkeypatch):
@@ -115,6 +125,6 @@ def test_counts_down_without_redis(monkeypatch):
     # local dev has no Redis; the allowance used to silently stop counting
     monkeypatch.setattr(bout_qa, "redis_client", None)
     monkeypatch.setattr(bout_qa, "_mem_counts", {})
-    assert bout_qa.remaining(9, subscribed=False) == bout_qa.FREE_DAILY
-    assert bout_qa._spend(9, subscribed=False) == bout_qa.FREE_DAILY - 1
-    assert bout_qa.remaining(9, subscribed=False) == bout_qa.FREE_DAILY - 1
+    assert bout_qa.remaining(9, subscribed=True) == bout_qa.SUB_DAILY
+    assert bout_qa._spend(9, subscribed=True) == bout_qa.SUB_DAILY - 1
+    assert bout_qa.remaining(9, subscribed=True) == bout_qa.SUB_DAILY - 1
