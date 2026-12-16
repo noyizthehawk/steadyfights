@@ -25,6 +25,7 @@ import { PunditConsensus } from "../components/PunditConsensus";
 import { RingIntro } from "../components/RingIntro";
 import { TeamOfTheWeek } from "../components/TeamOfTheWeek";
 import { DreamShowcase } from "../components/DreamShowcase";
+import { DotLink } from "../components/DotLink";
 
 
 const FEATURES: { title: string; blurb: string; to: string }[] = [
@@ -177,9 +178,7 @@ export default function LandingPage() {
               <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">
                 Top 5
               </h2>
-              <Link to="/leaderboard" className="text-xs text-[#d33a2c] hover:underline">
-                Full board →
-              </Link>
+              <DotLink to="/leaderboard" label="Full board" />
             </div>
             {board.length === 0 ? (
               <p className="text-sm text-zinc-500">No ranked players yet.</p>

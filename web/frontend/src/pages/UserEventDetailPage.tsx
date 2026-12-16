@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getUserEventCard, type EventCard } from "../api";
 import { ImageOr } from "../components/NoImage";
+import { VideoFacade } from "../components/VideoFacade";
 
 // Ring around a fighter's avatar that encodes the pundit's pick + the outcome.
 // Position already shows WHICH corner they picked, so color is spent on state:
@@ -22,6 +23,7 @@ export default function UserEventDetailPage() {
     const { userId, eventId } = useParams<{ userId: string; eventId: string }>();
     const [card, setCard] = useState<EventCard | null>(null);
     const [error, setError] = useState<string>("");
+    const [videoStart, setVideoStart] = useState<number | null>(null);   // null = thumbnail
 
     useEffect(() => {
         if (!userId || !eventId) return;
@@ -53,14 +55,15 @@ export default function UserEventDetailPage() {
 
             {/* source video the picks were extracted from */}
             {source_video && (
-                <a
-                    href={source_video.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 rounded-lg bg-zinc-800 px-3 py-2 text-sm font-medium text-white hover:bg-zinc-700"
-                >
-                    ▶ Watch the breakdown on YouTube
-                </a>
+                <div className="mt-3 max-w-xl">
+                    <VideoFacade
+                        videoId={source_video.video_id}
+                        title={`${user.username}'s breakdown`}
+                        start={videoStart}
+                        onPlay={setVideoStart}
+                        className="rounded-xl border border-zinc-800"
+                    />
+                </div>
             )}
 
             {/* summary */}

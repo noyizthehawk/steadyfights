@@ -12,6 +12,7 @@ import { CoinIcon } from "../components/CoinIcon";
 import { RoomCard } from "../components/RoomCard";
 import { errorMessage } from "../lib/errorMessage";
 import "../rooms.css";
+import { DotLink } from "../components/DotLink";
 
 type Tab = "public" | "private" | "mine";
 
@@ -207,23 +208,16 @@ export default function RoomsPage() {
       {/* pager (search results and the lobby can exceed one page) */}
       {tab !== "mine" && totalPages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4 text-sm">
-          <button
-            onClick={() => setPage((p) => p - 1)}
-            disabled={page <= 1}
-            className="rounded-lg border border-red-500/50 px-3 py-1.5 text-red-400 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            ← Prev
-          </button>
+          {/* the dot, like every other link; hidden rather than greyed at the ends */}
+          <span className={page <= 1 ? "invisible" : ""}>
+            <DotLink label="Previous" onClick={() => setPage((p) => p - 1)} />
+          </span>
           <span className="text-zinc-400" style={{ fontFamily: "var(--font-display)", fontSize: 10 }}>
             {page} / {totalPages}
           </span>
-          <button
-            onClick={() => setPage((p) => p + 1)}
-            disabled={page >= totalPages}
-            className="rounded-lg border border-red-500/50 px-3 py-1.5 text-red-400 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Next →
-          </button>
+          <span className={page >= totalPages ? "invisible" : ""}>
+            <DotLink label="Next" onClick={() => setPage((p) => p + 1)} />
+          </span>
         </div>
       )}
     </div>

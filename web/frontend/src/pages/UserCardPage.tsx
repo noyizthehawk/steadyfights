@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getLeaderboard, inviteFriend, AuthError, type LeaderboardRow } from "../api";
+import { DotLink } from "../components/DotLink";
 
 // ties into the "Casual Checker" theme — label a user from their winrate
 function casualLabel(winrate: number | null) {
@@ -55,13 +56,7 @@ export default function UserCardPage() {
       <h1 className="mb-6 text-2xl font-bold text-white">Fighters' Records</h1>
 
       <div className="flex items-center gap-4">
-        <button
-          onClick={prev}
-          aria-label="Previous"
-          className="rounded-full bg-zinc-800 px-4 py-2 text-xl text-white hover:bg-zinc-700"
-        >
-          ◀
-        </button>
+        <DotLink label="Previous" onClick={prev} />
 
         <div
           key={i}
@@ -99,13 +94,7 @@ export default function UserCardPage() {
           {inviteMsg && <p className="mt-2 text-xs text-zinc-400">{inviteMsg}</p>}
         </div>
 
-        <button
-          onClick={next}
-          aria-label="Next"
-          className="rounded-full bg-zinc-800 px-4 py-2 text-xl text-white hover:bg-zinc-700"
-        >
-          ▶
-        </button>
+        <DotLink label="Next" onClick={next} />
       </div>
 
       <p className="mt-4 text-xs text-zinc-500">{rank} of {rows.length}</p>

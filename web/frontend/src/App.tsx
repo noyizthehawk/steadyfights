@@ -26,6 +26,8 @@ import CoinsPage from "./pages/CoinsPage";
 import CoinsSuccessPage from "./pages/CoinsSuccessPage";
 import CoinsCancelPage from "./pages/CoinsCancelPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import PunditsPage from "./pages/PunditsPage";
+import PunditPage from "./pages/PunditPage";
 import { me, logout } from "./api";
 import Footer from "./components/Footer";
 import { LogoMark } from "./components/Logo";
@@ -37,6 +39,7 @@ const navLinks = [
   { to: "/fighters", label: "Fighter Cards" },
   { to: "/prediction-game", label: "Casual Checker" },
   { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/pundits", label: "Pundits" },
   { to: "/rooms", label: "Rooms" },
   { to: "/top-career", label: "Top Career" },
 ];
@@ -221,6 +224,8 @@ export default function App() {
         <Route path="/predictor" element={<PredictorPage />} />
         <Route path="/bout-brain/record" element={<BoutBrainRecordPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/pundits" element={<PunditsPage />} />
+        <Route path="/pundits/:id" element={<PunditPage />} />
       </Routes>
 
       <Footer />

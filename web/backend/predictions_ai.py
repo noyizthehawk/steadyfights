@@ -63,11 +63,50 @@ _TRANSCRIPT_ERRORS = {
 }
 
 
+# How often a [mm:ss] marker goes into the transcript. Every snippet would
+# roughly double the tokens; every 15 seconds is close enough to land the
+# viewer on the call, for ~20-30% more input.
+TIMESTAMP_EVERY = 15
+
+
+def _mmss(seconds: float) -> str:
+    s = int(seconds)
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def _with_timestamps(snippets) -> str:
+    """Transcript text with a [mm:ss] marker every TIMESTAMP_EVERY seconds, so
+    the model can say where in the video each pick is made."""
+    parts, next_mark = [], 0.0
+    for sn in snippets:
+        if sn.start >= next_mark:
+            parts.append(f"[{_mmss(sn.start)}]")
+            next_mark = sn.start + TIMESTAMP_EVERY
+        parts.append(sn.text)
+    return " ".join(parts)
+
+
+def _seconds(said_at: str | None) -> int | None:
+    """'14:32' or '1:02:05' -> seconds; anything else -> None."""
+    if not said_at:
+        return None
+    try:
+        nums = [int(x) for x in said_at.strip().strip("[]").split(":")]
+    except ValueError:
+        return None
+    if len(nums) == 2:
+        return nums[0] * 60 + nums[1]
+    if len(nums) == 3:
+        return nums[0] * 3600 + nums[1] * 60 + nums[2]
+    return None
+
+
 def get_transcript(video_id: str) -> tuple[str | None, str]:
-    """Returns (text, reason). `reason` is only meaningful when text is None."""
+    """Returns (text, reason). `reason` is only meaningful when text is None.
+    The text carries [mm:ss] markers (see _with_timestamps)."""
     try:
         fetched = _yt_api().fetch(video_id)
-        text = " ".join(snippet.text for snippet in fetched).strip()
+        text = _with_timestamps(fetched).strip()
         if text:
             return text, ""
         return None, "transcript was empty"
@@ -226,6 +265,7 @@ class _FightPick(BaseModel):
     fighter_a: str
     fighter_b: str
     predicted_winner: str | None
+    said_at: str | None   # "mm:ss" marker nearest where the pick is made
 
 
 class _Predictions(BaseModel):
@@ -240,7 +280,10 @@ _PROMPT = (
     "fight, or null.\n"
     "- Use only what the transcript actually says. If the speaker did not give a clear "
     "pick for a fight, return null — do not guess.\n"
-    "- Return every fight from the card, in the same order."
+    "- Return every fight from the card, in the same order.\n"
+    "- The transcript has [mm:ss] time markers. For each pick, set said_at to the "
+    "marker just before the speaker states that pick (copy it exactly, e.g. \"14:30\"). "
+    "Use null if there is no pick."
 )
 
 
@@ -314,13 +357,16 @@ def _save_picks(db, user_id: int, event, extracted: list[dict]) -> dict:
             unmatched += 1   # LLM returned a name that's neither corner
             continue
         # indempontency guard
+        seconds = _seconds(extracted_fight.get("said_at"))
         existing = db.query(Pick).filter_by(user_id=user_id, fight_id=fight.id).first()
         if existing:
             if existing.picked != picked:
                 existing.picked = picked
                 updated += 1
+            if seconds is not None:
+                existing.video_seconds = seconds
         else:
-            db.add(Pick(user_id=user_id, fight_id=fight.id, picked=picked))
+            db.add(Pick(user_id=user_id, fight_id=fight.id, picked=picked, video_seconds=seconds))
             created += 1
 
     return {"created": created, "updated": updated, "no_pick": no_pick, "unmatched": unmatched}

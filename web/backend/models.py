@@ -71,6 +71,10 @@ class Pick(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     fight_id = Column(Integer, ForeignKey("ufc_fights.id"), nullable=False)
     picked = Column(String, nullable=False)   # the fighter name they chose
+    # pundit picks only: seconds into their prediction video where they make
+    # this call, so the pundit page can jump straight to it. Null for everyone
+    # else, and for pundit picks extracted before timestamps were kept.
+    video_seconds = Column(Integer, nullable=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     fight = relationship("UFCFight")

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthError, createRoom, uploadRoomCover } from "../api";
 import { RoomCover } from "../components/RoomCover";
 import { errorMessage } from "../lib/errorMessage";
+import { DotLink } from "../components/DotLink";
 
 const MAX_COVER_MB = 10; // mirrors MAX_COVER_BYTES on the backend
 
@@ -92,9 +93,7 @@ export default function CreateRoomPage() {
   return (
     <div className="page">
       <div className="mx-auto max-w-lg">
-        <Link to="/rooms" className="text-sm text-zinc-400 hover:text-white">
-          ← Back to rooms
-        </Link>
+        <DotLink to="/rooms" label="Back to rooms" />
         <h1 className="mb-6 mt-2 text-2xl font-bold text-white">Create a Room</h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">

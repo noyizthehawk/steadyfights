@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getUserProfile, inviteFriend, AuthError, type UserProfile } from "../api";
 import { Avatar } from "../components/Avatar";
+import { DotLink } from "../components/DotLink";
 
 // same theme as the old card: label a user from their winrate
 function casualLabel(winrate: number | null) {
@@ -152,12 +153,7 @@ export default function ProfilePage() {
         {/* ── footer: predictions · friends ── */}
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-5 text-sm">
           {profile.events_count > 0 ? (
-            <Link
-              to={`/users/${profile.id}/events`}
-              className="font-medium text-[#d33a2c] transition-opacity hover:opacity-80"
-            >
-              View predictions →
-            </Link>
+            <DotLink to={`/users/${profile.id}/events`} label="View predictions" />
           ) : (
             <span className="text-zinc-500">No predictions yet</span>
           )}

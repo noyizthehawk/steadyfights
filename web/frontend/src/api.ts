@@ -1357,3 +1357,82 @@ export function getCardMeters(): Promise<Record<number, CardMeter>> {
     });
   return cardMetersPromise;
 }
+
+// ---- Pundits: league table + profile ----
+export type PunditSummary = {
+  id: number;
+  username: string;
+  avatar_url: string | null;
+  youtube_channel_id: string | null;
+  correct: number;
+  settled: number;
+  winrate: number | null;
+  streak: number;                 // +3 = three right in a row, -2 = two wrong
+  cards: number;
+  last_card: { title: string; correct: number; settled: number } | null;
+};
+
+export type PunditPick = {
+  fight_id: number;
+  fighter_a: string;
+  fighter_b: string;
+  picked: string;
+  winner: string | null;
+  settled: boolean;
+  correct: boolean | null;
+  video_seconds: number | null;   // where in the video they make the call
+};
+
+export type PunditCard = {
+  event_id: number;
+  title: string;
+  date: number | null;
+  poster: string | null;
+  video_id: string | null;
+  picks: PunditPick[];
+  correct: number;
+  settled: number;
+};
+
+export type PunditProfile = PunditSummary & { cards_detail: PunditCard[] };
+
+export type PunditVideo = {
+  video_id: string;
+  pundit_id: number;
+  username: string;
+  avatar_url: string | null;
+  event_title: string;
+  date: number | null;
+  picks: number;
+  settled: number;
+  correct: number;
+};
+
+export type PunditHub = {
+  pundits: PunditSummary[];
+  recent_videos: PunditVideo[];
+  consensus: {
+    pooled_rate: number | null; pooled: number;
+    majority_rate: number | null; majority: number;
+    unanimous_rate: number | null; unanimous: number;
+  };
+  /** latest fights where most pundits picked the loser */
+  burned: { fight_id: number; event_title: string; date: number | null; winner: string; picked: string; for: number; total: number }[];
+  next_card: {
+    event_title: string;
+    date: number | null;
+    fights: { fight_id: number; fighter_a: string; fighter_b: string; a: number; b: number }[];
+  } | null;
+};
+
+export async function getPundits(): Promise<PunditHub> {
+  const res = await fetch(`${BASE_URL}/api/pundits`);
+  if (!res.ok) throw new Error("Could not load pundits");
+  return res.json();
+}
+
+export async function getPundit(id: number): Promise<PunditProfile> {
+  const res = await fetch(`${BASE_URL}/api/pundits/${id}`);
+  if (!res.ok) throw new Error("Could not load this pundit");
+  return res.json();
+}

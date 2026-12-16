@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { NotableUser } from "../api";
 import { Avatar } from "./Avatar";
+import { DotLink } from "./DotLink";
 
 // Curated showcase of notable users (e.g. MMA YouTubers) with their overall
 // pick accuracy. Each row links to that user's past events.
@@ -9,14 +10,17 @@ export function NotableUsers({ users }: { users: NotableUser[] }) {
 
   return (
     <div>
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-400">
-        pundit picks
-      </h2>
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">
+          pundit picks
+        </h2>
+        <DotLink to="/pundits" label="All pundits" />
+      </div>
       <ul className="space-y-2">
         {users.map((u) => (
           <li key={u.id}>
             <Link
-              to={`/users/${u.id}/events`}
+              to={`/pundits/${u.id}`}
               className="flex items-center gap-3 rounded-lg border border-zinc-800 p-2.5 transition-colors hover:bg-zinc-800"
             >
               <Avatar url={u.avatar_url} name={u.username} size={36} />

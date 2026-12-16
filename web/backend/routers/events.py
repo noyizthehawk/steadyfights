@@ -199,12 +199,14 @@ def user_event_card(user_id: int, event_id: int, db: DBDep):
         raise HTTPException(status_code=404, detail="Event not found")
 
     
-    picked_by_fight = dict(
-        db.query(Pick.fight_id, Pick.picked)
+    pick_rows = (
+        db.query(Pick.fight_id, Pick.picked, Pick.video_seconds)
         .join(UFCFight, UFCFight.id == Pick.fight_id)
         .filter(Pick.user_id == user_id, UFCFight.event_id == event_id)
         .all()
     )
+    picked_by_fight = {r.fight_id: r.picked for r in pick_rows}
+    seconds_by_fight = {r.fight_id: r.video_seconds for r in pick_rows}
 
     # the whole card, in id order, each annotated with this user's pick
     fights = (
@@ -227,6 +229,7 @@ def user_event_card(user_id: int, event_id: int, db: DBDep):
             "odds_a": f.odds_a,
             "odds_b": f.odds_b,
             "picked": picked,
+            "video_seconds": seconds_by_fight.get(f.id),   # pundit picks: where they call it
             "winner": f.winner,
             "settled": settled,
             # correct is only meaningful once settled AND they made a pick
