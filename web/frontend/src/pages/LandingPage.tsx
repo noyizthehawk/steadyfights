@@ -24,6 +24,7 @@ import { NotableUsers } from "../components/NotableUsers";
 import { PunditConsensus } from "../components/PunditConsensus";
 import { RingIntro } from "../components/RingIntro";
 import { TeamOfTheWeek } from "../components/TeamOfTheWeek";
+import { DreamShowcase } from "../components/DreamShowcase";
 
 
 const FEATURES: { title: string; blurb: string; to: string }[] = [
@@ -127,6 +128,15 @@ export default function LandingPage() {
               </div>
             );
           })()}
+
+          {/* preset prime-vs-prime matchups to show the feature off; booking
+              your own lives on the Bout Brain page */}
+          <div className="mt-8">
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+              Dream Fights
+            </h2>
+            <DreamShowcase />
+          </div>
         </aside>
 
         {/* Center — pundit consensus, the 4 category tiles, then prediction videos */}

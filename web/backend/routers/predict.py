@@ -467,6 +467,48 @@ def dream_fighters():
     return {"fighters": model.list_dream_fighters(), "stages": list(model.CAREER_STAGES)}
 
 
+# The homepage's dream fights: matchups that never happened (or never can),
+# each fighter frozen at a named career stage (Early / Prime / Late), which the
+# UI always shows. Public and free, because it shows off the feature; booking
+# your own still goes through /api/dream and the allowance.
+# Skip pairs that actually fought: the model can disagree with a real result
+# (it picks Holloway over Volkanovski) and that reads as a bug, not a debate.
+DREAM_SHOWCASE = [
+    ("Jon Jones", "Prime", "Francis Ngannou", "Prime"),
+    ("Ilia Topuria", "Prime", "Islam Makhachev", "Prime"),
+    ("Georges St-Pierre", "Early", "Kamaru Usman", "Prime"),
+    ("Georges St-Pierre", "Late", "Kamaru Usman", "Prime"),
+    ("Anderson Silva", "Prime", "Israel Adesanya", "Prime"),
+    ("Anderson Silva", "Late", "Alex Pereira", "Prime"),
+    ("Islam Makhachev", "Early", "Khabib Nurmagomedov", "Prime"),
+    ("Conor McGregor", "Prime", "Ilia Topuria", "Prime"),
+]
+_showcase_cache: dict = {}
+
+
+@router.get("/api/dream/showcase")
+def dream_showcase(db: DBDep):
+    """Preset dream fights with their results. The model only
+    changes on a retrain (startup), so results are computed once per process."""
+    if "rows" not in _showcase_cache:
+        names = set(model.list_dream_fighters())
+        pairs = [p for p in DREAM_SHOWCASE if p[0] in names and p[2] in names]
+        pictures = headshots.lookup(db, [n for a, _, b, _ in pairs for n in (a, b)])
+        rows = []
+        for a, stage_a, b, stage_b in pairs:
+            result = model.dream_fight_api(a, stage_a, b, stage_b)
+            if result is None:
+                continue
+            # ufc.com pictures only: Commons ones need a visible credit line
+            img = {}
+            for side, name in (("a", a), ("b", b)):
+                pic = pictures.get(normalize_name(name), {})
+                img[f"img_{side}"] = pic.get("image_url") if pic.get("source") == "ufc" else None
+            rows.append({**result, **img, "free_remaining": None})
+        _showcase_cache["rows"] = rows
+    return {"fights": _showcase_cache["rows"]}
+
+
 @router.post("/api/dream")
 def dream(db: DBDep, req: DreamRequest, user: User = Depends(get_curr_user)):
     """Cross-era matchup: each fighter frozen at a career stage (Early/Prime/Late)

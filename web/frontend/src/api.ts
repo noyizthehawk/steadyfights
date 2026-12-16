@@ -84,6 +84,15 @@ export type DreamResult = PredictResult & {
   stage_a: StageMeta;
   stage_b: StageMeta;
 };
+
+/** A preset homepage dream fight: the result plus both fighters' pictures. */
+export type ShowcaseFight = DreamResult & { img_a: string | null; img_b: string | null };
+
+export async function getDreamShowcase(): Promise<ShowcaseFight[]> {
+  const res = await fetch(`${BASE_URL}/api/dream/showcase`);
+  if (!res.ok) throw new Error("Could not load dream fights");
+  return (await res.json()).fights;
+}
 export type PhaseBout = {
   fight_number: number;
   opponent: string;
@@ -719,6 +728,7 @@ export async function dreamFight(
     }),
     credentials: "include",
   });
+  if (res.status === 401) throw new AuthError("Not authenticated");
   if (res.status === 402) {
     const err = await res.json().catch(() => ({}));
     throw new PaywallError(err.detail || "You've used your free predictions.");

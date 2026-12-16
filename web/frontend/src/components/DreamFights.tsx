@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getDreamFighters, dreamFight, PaywallError } from "../api";
+import { Link } from "react-router-dom";
+import { getDreamFighters, dreamFight, AuthError, PaywallError } from "../api";
 import type { CareerStage, DreamResult, StageMeta } from "../api";
 import { ResultCard } from "./ResultCard";
 
@@ -100,6 +101,8 @@ export function DreamFights({ paywalled, onFreeLeft, onPaywall }: Props) {
   const [result, setResult] = useState<DreamResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // logged out (e.g. on the homepage): booking needs an account
+  const [needsLogin, setNeedsLogin] = useState(false);
 
   useEffect(() => {
     getDreamFighters().then(setFighters).catch(() => setError("Couldn't load fighters."));
@@ -115,7 +118,8 @@ export function DreamFights({ paywalled, onFreeLeft, onPaywall }: Props) {
       setResult(data);
       onFreeLeft(data.free_remaining);
     } catch (e: unknown) {
-      if (e instanceof PaywallError) onPaywall();
+      if (e instanceof AuthError) setNeedsLogin(true);
+      else if (e instanceof PaywallError) onPaywall();
       else setError(e instanceof Error ? e.message : "Dream fight failed");
     } finally {
       setLoading(false);
@@ -160,6 +164,12 @@ export function DreamFights({ paywalled, onFreeLeft, onPaywall }: Props) {
         </p>
 
         {error && <p className="mt-2 text-[11px] text-red-400">{error}</p>}
+        {needsLogin && (
+          <p className="mt-2 text-[11px] text-zinc-300">
+            <Link to="/signup" className="font-semibold text-[#ffd75e] hover:underline">Sign up free</Link> to book it.
+            {" "}Already in? <Link to="/login" className="text-zinc-400 underline hover:text-white">Log in</Link>
+          </p>
+        )}
       </div>
 
       {result && (
