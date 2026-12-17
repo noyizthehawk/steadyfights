@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api.proxies import WebshareProxyConfig, GenericProxyConfig
 
-from .youtube import fetch_channel_uploads
+from .youtube import fetch_channel_uploads, fetch_channel_avatar
 from .config import (
     ANTHROPIC_API_KEY,
     WEBSHARE_PROXY_USERNAME, WEBSHARE_PROXY_PASSWORD, YT_PROXY_URL,
@@ -431,6 +431,21 @@ def run_extraction(db, user, event, video_id: str | None = None) -> dict:
     }
 
 
+def _refresh_avatars(db, pundits) -> int:
+    """Re-read each pundit's channel picture. We hotlink YouTube's image, and
+    when a channel changes its picture the old link dies (403), so the daily
+    sweep keeps them current. One cheap API call per pundit."""
+    updated = 0
+    for pundit in pundits:
+        url = fetch_channel_avatar(pundit.youtube_channel_id)
+        if url and url != pundit.avatar_url:
+            pundit.avatar_url = url
+            updated += 1
+    if updated:
+        db.commit()
+    return updated
+
+
 def run_extraction_sweep(db, within_days: int = 10, reextract: bool = False) -> dict:
     """Cron entrypoint: run the AI pipeline across ALL upcoming events (within
     `within_days`) x all notable pundits. Idempotent and self-healing, so a
@@ -457,7 +472,8 @@ def run_extraction_sweep(db, within_days: int = 10, reextract: bool = False) -> 
     )
 
     tally = {"events": len(events), "pundits": len(pundits),
-             "extracted": 0, "skipped": 0, "no_video": 0, "failed": 0}
+             "extracted": 0, "skipped": 0, "no_video": 0, "failed": 0,
+             "avatars_updated": _refresh_avatars(db, pundits)}
     details = []
     for event in events:
         for pundit in pundits:

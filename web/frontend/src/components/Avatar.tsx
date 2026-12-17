@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 // Round avatar. Shows the uploaded image when there is one, otherwise a colored
 // circle with the user's first initial (so every user always has an avatar).
 
@@ -22,11 +24,15 @@ type AvatarProps = {
 
 export function Avatar({ url, name, size = 32 }: AvatarProps) {
   const initial = (name?.trim()?.[0] ?? "?").toUpperCase();
+  // a link that has died (e.g. a YouTube channel changed its picture) falls
+  // back to the initial instead of a broken image
+  const [failed, setFailed] = useState<string | null>(null);
 
-  if (url) {
+  if (url && failed !== url) {
     return (
       <img
         src={url}
+        onError={() => setFailed(url)}
         alt={name}
         width={size}
         height={size}
