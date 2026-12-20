@@ -577,8 +577,8 @@ CJ Vergara,8,Edgar Chairez,0,41.08422674091804,0.4246915785920562,5.646969301033
 Victor Valenzuela,1,Max Griffin,1,47.41882486524834,0.4568216350449479,45.371357539476946,High-level competitive fight,UFC Fight Night: Sterling vs. Zalal
 Paul Varelans,1,Cal Worsham,1,,0.5,,Outmatched performance,UFC 6: Clash of the Titans
 Paul Varelans,2,David Abbott,0,,0.5,,Outmatched performance,UFC 6: Clash of the Titans
-Paul Varelans,3,Mark Hall,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
-Paul Varelans,4,Gerry Harris,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
+Paul Varelans,3,Gerry Harris,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
+Paul Varelans,4,Mark Hall,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
 Paul Varelans,5,Marco Ruas,0,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
 Paul Varelans,6,Dan Severn,0,,0.6388888888888888,,Outmatched performance,UFC - Ultimate Ultimate '95
 Paul Varelans,7,Joe Moreira,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
@@ -780,8 +780,8 @@ Mark Hominick,4,Jose Aldo,0,44.64410140435474,0.5,40.17969126391927,High-level c
 Mark Hominick,5,Chan Sung Jung,0,12.403849266131436,0.5,0.08682694486292004,Outmatched performance,UFC 140: Jones vs Machida
 Mark Hominick,6,Eddie Yagin,0,46.67917018264104,0.5,42.01125316437693,High-level competitive fight,UFC 145: Jones vs Evans
 Mark Hominick,7,Pablo Garza,0,48.26902951915558,0.48646718542249057,42.78891074092096,High-level competitive fight,UFC 154: St-Pierre vs Condit
-Randy Couture,1,Steven Graham,1,,0.5,,Outmatched performance,UFC 13: The Ultimate Force
-Randy Couture,2,Tony Halme,1,,0.5,,Outmatched performance,UFC 13: The Ultimate Force
+Randy Couture,1,Tony Halme,1,,0.5,,Outmatched performance,UFC 13: The Ultimate Force
+Randy Couture,2,Steven Graham,1,,0.5,,Outmatched performance,UFC 13: The Ultimate Force
 Randy Couture,3,Vitor Belfort,1,,0.59375,,Outmatched performance,UFC 15: Collision Course
 Randy Couture,4,Maurice Smith,1,,0.5,,Outmatched performance,UFC - Ultimate Japan
 Randy Couture,5,Kevin Randleman,1,54.48451816466529,0.5663372465136399,58.09887107733159,Clear elite performance,UFC 28: High Stakes
@@ -1942,8 +1942,8 @@ Oleg Taktarov,3,Anthony Macias,1,,0.5,,Outmatched performance,UFC 6: Clash of th
 Oleg Taktarov,4,David Abbott,1,,0.5,,Outmatched performance,UFC 6: Clash of the Titans
 Oleg Taktarov,5,Dave Beneteau,1,,0.53125,,Outmatched performance,UFC 6: Clash of the Titans
 Oleg Taktarov,6,Ken Shamrock,0,,0.5625,,Outmatched performance,UFC 7: The Brawl in Buffalo
-Oleg Taktarov,7,Dave Beneteau,1,,0.5,,Outmatched performance,UFC - Ultimate Ultimate '95
-Oleg Taktarov,8,Marco Ruas,1,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
+Oleg Taktarov,7,Marco Ruas,1,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
+Oleg Taktarov,8,Dave Beneteau,1,,0.5,,Outmatched performance,UFC - Ultimate Ultimate '95
 Oleg Taktarov,9,Dan Severn,0,,0.6388888888888888,,Outmatched performance,UFC - Ultimate Ultimate '95
 Lawrence Lui,1,Sulangrangbo,1,46.040544431998946,0.5,46.040544431998946,High-level competitive fight,UFC 325: Volkanovski vs. Lopes 2
 Chance Rencountre,1,Belal Muhammad,0,35.65250875092442,0.5454963881860412,33.70931825377026,High-level competitive fight,UFC Fight Night: Rivera vs. Moraes
@@ -2240,9 +2240,9 @@ Yusaku Kinoshita,2,Billy Ray Goff,0,36.125278280651955,0.5,8.272688726269296,Out
 Erik Silva,1,TJ Brown,0,50.755377846362535,0.46525429558582115,40.06143271926207,High-level competitive fight,UFC 282: Blachowicz vs. Ankalaev
 Erik Silva,2,Muhammad Naimov,0,37.672768747450476,0.5,1.6576018248878213,Outmatched performance,UFC Fight Night: Moreno vs. Royval 2
 Erik Silva,3,Francis Marshall,0,43.01657747368643,0.4464853811740608,6.028358547736589,Outmatched performance,UFC Fight Night: Moreno vs. Kavanagh
-Mark Coleman,1,Gary Goodridge,1,,0.53125,,Outmatched performance,UFC 10: The Tournament
-Mark Coleman,2,Don Frye,1,,0.6875,,Outmatched performance,UFC 10: The Tournament
-Mark Coleman,3,Moti Horenstein,1,,0.5,,Outmatched performance,UFC 10: The Tournament
+Mark Coleman,1,Moti Horenstein,1,,0.5,,Outmatched performance,UFC 10: The Tournament
+Mark Coleman,2,Gary Goodridge,1,,0.53125,,Outmatched performance,UFC 10: The Tournament
+Mark Coleman,3,Don Frye,1,,0.6875,,Outmatched performance,UFC 10: The Tournament
 Mark Coleman,4,Brian Johnston,1,,0.53125,,Outmatched performance,UFC 11: The Proving Ground
 Mark Coleman,5,Julian Sanchez,1,,0.5,,Outmatched performance,UFC 11: The Proving Ground
 Mark Coleman,6,Dan Severn,1,,0.6590909090909092,,Outmatched performance,UFC 12: Judgement Day
@@ -2618,16 +2618,16 @@ Gabriel Gonzaga,19,Matt Mitrione,0,40.58402243168085,0.6131198436244707,5.436512
 Gabriel Gonzaga,20,Mirko Filipovic,0,49.33429864018866,0.421378841599948,36.469934161401646,High-level competitive fight,UFC Fight Night: Gonzaga vs Cro Cop 2
 Gabriel Gonzaga,21,Konstantin Erokhin,1,47.07248734652785,0.5,47.07248734652785,High-level competitive fight,The Ultimate Fighter: Team McGregor vs. Team Faber Finale
 Gabriel Gonzaga,22,Derrick Lewis,0,53.08044439661722,0.6022687569571353,17.024278727721562,Outmatched performance,UFC Fight Night: Rothwell vs Dos Santos
-Don Frye,1,Sam Adkins,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
-Don Frye,2,Gary Goodridge,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
-Don Frye,3,Thomas Ramirez,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
+Don Frye,1,Gary Goodridge,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
+Don Frye,2,Thomas Ramirez,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
+Don Frye,3,Sam Adkins,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
 Don Frye,4,Amaury Bitetti,1,,0.5,,Outmatched performance,UFC 9: Motor City Madness
-Don Frye,5,Mark Hall,1,,0.5625,,Outmatched performance,UFC 10: The Tournament
-Don Frye,6,Brian Johnston,1,,0.5,,Outmatched performance,UFC 10: The Tournament
+Don Frye,5,Brian Johnston,1,,0.5,,Outmatched performance,UFC 10: The Tournament
+Don Frye,6,Mark Hall,1,,0.5625,,Outmatched performance,UFC 10: The Tournament
 Don Frye,7,Mark Coleman,0,,0.5,,Outmatched performance,UFC 10: The Tournament
-Don Frye,8,Mark Hall,1,,0.5625,,Outmatched performance,UFC - Ultimate Ultimate '96
+Don Frye,8,Gary Goodridge,1,,0.5,,Outmatched performance,UFC - Ultimate Ultimate '96
 Don Frye,9,David Abbott,1,,0.5833333333333333,,Outmatched performance,UFC - Ultimate Ultimate '96
-Don Frye,10,Gary Goodridge,1,,0.5,,Outmatched performance,UFC - Ultimate Ultimate '96
+Don Frye,10,Mark Hall,1,,0.5625,,Outmatched performance,UFC - Ultimate Ultimate '96
 Curt Warburton,1,Spencer Fisher,0,48.581893628385174,0.5360799827063968,45.4765381475028,High-level competitive fight,UFC 120: Bisping vs Akiyama
 Curt Warburton,2,Maciej Jewtuszko,1,55.037470796432,0.5,55.037470796432,Effective performance,UFC 127: Penn vs Fitch
 Curt Warburton,3,Joe Lauzon,0,36.68101413230418,0.5925842952571331,4.773624255884389,Outmatched performance,UFC Live: Kongo vs Barry
@@ -3365,8 +3365,8 @@ Charlie Ontiveros,1,Kevin Holland,0,46.72971433143466,0.6391906434782288,8.57912
 Charlie Ontiveros,2,Steve Garcia,0,37.819383474965676,0.5,15.543766608210895,Outmatched performance,UFC Fight Night: Dern vs. Rodriguez
 Charlie Ontiveros,3,Gabriel Benitez,0,40.64252289932281,0.4757213502249559,8.42332759042,Outmatched performance,UFC Fight Night: Vera vs. Cruz
 Richie Hightower,1,Troy Mandaloniz,0,41.369134018128676,0.5,10.755974844713455,Outmatched performance,The Ultimate Fighter: Team Hughes vs. Team Serra Finale
-Johnny Rhodes,1,David Levicki,1,,0.5,,Outmatched performance,UFC 2: No Way Out
-Johnny Rhodes,2,Fred Ettish,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Johnny Rhodes,1,Fred Ettish,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Johnny Rhodes,2,David Levicki,1,,0.5,,Outmatched performance,UFC 2: No Way Out
 Johnny Rhodes,3,Patrick Smith,0,,0.59375,,Outmatched performance,UFC 2: No Way Out
 Stevie Ray,1,Marcin Bandel,1,56.49609733494459,0.5,56.49609733494459,Effective performance,UFC Fight Night: Gonzaga vs Cro Cop 2
 Stevie Ray,2,Leonardo Mafra,1,44.82495700718463,0.4596273647086278,43.01525536598212,High-level competitive fight,UFC Fight Night: Bisping vs Leites
@@ -4656,10 +4656,10 @@ Demian Maia,30,Anthony Rocco Martin,1,49.94277373161665,0.5652496304831053,53.20
 Demian Maia,31,Ben Askren,1,48.85031219842813,0.5,48.85031219842813,Effective performance,UFC Fight Night: Maia vs. Askren
 Demian Maia,32,Gilbert Burns,0,57.76601953629465,0.6245366403353185,10.126937946126658,Outmatched performance,UFC Fight Night: Lee vs. Oliveira
 Demian Maia,33,Belal Muhammad,0,43.43114292626573,0.5761316143457231,42.3945116574956,High-level competitive fight,UFC 263: Adesanya vs. Vettori 2
-Royce Gracie,1,Patrick Smith,1,,0.59375,,Outmatched performance,UFC 2: No Way Out
-Royce Gracie,2,Minoki Ichihara,1,,0.5,,Outmatched performance,UFC 2: No Way Out
-Royce Gracie,3,Remco Pardoel,1,,0.5,,Outmatched performance,UFC 2: No Way Out
-Royce Gracie,4,Jason DeLucia,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Royce Gracie,1,Jason DeLucia,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Royce Gracie,2,Remco Pardoel,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Royce Gracie,3,Minoki Ichihara,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Royce Gracie,4,Patrick Smith,1,,0.59375,,Outmatched performance,UFC 2: No Way Out
 Royce Gracie,5,Kimo Leopoldo,1,,0.5,,Outmatched performance,UFC 3: The American Dream
 Royce Gracie,6,Keith Hackney,1,,0.5,,Outmatched performance,UFC 4: Revenge of the Warriors
 Royce Gracie,7,Dan Severn,1,,0.5,,Outmatched performance,UFC 4: Revenge of the Warriors
@@ -4888,8 +4888,8 @@ Joey Beltran,7,Lavar Johnson,0,35.14638918468439,0.5,9.278646744756678,Outmatche
 Joey Beltran,8,James Te Huna,0,37.99394441342492,0.5794364775041014,37.21265508277154,High-level competitive fight,UFC on FUEL TV: Munoz vs Weidman
 Joey Beltran,9,Igor Pokrajac,0,46.28744557080067,0.49921086167530415,41.62217381646841,High-level competitive fight,UFC on FX: Sotiropoulos vs Pearson
 Joey Beltran,10,Fabio Maldonado,0,39.703641153280316,0.4664424615157384,34.40092057198577,High-level competitive fight,UFC Fight Night: Maia vs Shields
-Patrick Smith,1,Scott Morris,1,,0.5,,Outmatched performance,UFC 2: No Way Out
-Patrick Smith,2,Ray Wizard,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Patrick Smith,1,Ray Wizard,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Patrick Smith,2,Scott Morris,1,,0.5,,Outmatched performance,UFC 2: No Way Out
 Patrick Smith,3,Johnny Rhodes,1,,0.5,,Outmatched performance,UFC 2: No Way Out
 Patrick Smith,4,Royce Gracie,0,,0.59375,,Outmatched performance,UFC 2: No Way Out
 Patrick Smith,5,Rudyard Moncayo,1,,0.5,,Outmatched performance,UFC 6: Clash of the Titans
@@ -6272,9 +6272,9 @@ Michel Pereira,15,Zach Reese,1,47.459351857051715,0.5288799433321681,48.82997524
 Michel Pereira,16,Shara Magomedov,0,42.94738894032297,0.6269562459480522,44.105089319424984,High-level competitive fight,UFC Fight Night: Fiziev vs. Torres
 Abdul-Kareem Al-Selwady,1,Loik Radzhabov,0,47.340326174627144,0.5,30.723871687333016,Ineffective performance,UFC Fight Night: Rozenstruik vs. Gaziev
 Abdul-Kareem Al-Selwady,2,Shem Rock,1,49.994093272403255,0.5,49.994093272403255,Effective performance,UFC Fight Night: Evloev vs. Murphy
-Marco Ruas,1,Remco Pardoel,1,,0.5625,,Outmatched performance,UFC 7: The Brawl in Buffalo
+Marco Ruas,1,Paul Varelans,1,,0.5625,,Outmatched performance,UFC 7: The Brawl in Buffalo
 Marco Ruas,2,Larry Cureton,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
-Marco Ruas,3,Paul Varelans,1,,0.5625,,Outmatched performance,UFC 7: The Brawl in Buffalo
+Marco Ruas,3,Remco Pardoel,1,,0.5625,,Outmatched performance,UFC 7: The Brawl in Buffalo
 Marco Ruas,4,Keith Hackney,1,,0.53125,,Outmatched performance,UFC - Ultimate Ultimate '95
 Marco Ruas,5,Oleg Taktarov,0,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
 Marco Ruas,6,Maurice Smith,0,60.51263871144776,0.5,18.153791613434326,Outmatched performance,UFC 21: Return of the Champions
@@ -6856,8 +6856,8 @@ Brandon Thatch,3,Benson Henderson,0,43.18901973485027,0.6194310300158172,44.0282
 Brandon Thatch,4,Gunnar Nelson,0,43.14612527912768,0.6042017130815621,8.376633164172132,Outmatched performance,UFC 189: Mendes vs McGregor
 Brandon Thatch,5,Siyar Bahadurzada,0,44.248537349460236,0.4611170879078317,36.0286656157694,High-level competitive fight,UFC 196: McGregor vs Diaz
 Brandon Thatch,6,Niko Price,0,43.06858510190693,0.5,11.628517977514871,Outmatched performance,UFC 207: Nunes vs. Rousey
-Ken Shamrock,1,Felix Lee Mitchell,1,,0.5,,Outmatched performance,UFC 3: The American Dream
-Ken Shamrock,2,Christophe Leninger,1,,0.5,,Outmatched performance,UFC 3: The American Dream
+Ken Shamrock,1,Christophe Leninger,1,,0.5,,Outmatched performance,UFC 3: The American Dream
+Ken Shamrock,2,Felix Lee Mitchell,1,,0.5,,Outmatched performance,UFC 3: The American Dream
 Ken Shamrock,3,Royce Gracie,0,,0.75,,Outmatched performance,UFC 5: The Return of the Beast
 Ken Shamrock,4,Dan Severn,1,,0.625,,Outmatched performance,UFC 6: Clash of the Titans
 Ken Shamrock,5,Oleg Taktarov,0,,0.59375,,Outmatched performance,UFC 7: The Brawl in Buffalo
@@ -8159,8 +8159,8 @@ Elijah Smith,3,SuYoung You,1,48.5070617078696,0.592993933216843,53.0179241648765
 Elijah Smith,4,Davey Grant,1,51.88270511087096,0.5158771505637938,52.70645463157317,Effective performance,UFC Fight Night: Cortes Acosta vs. Walker
 Juan Diaz,1,Malcolm Wellmaker,1,54.146656661169835,0.5277350829205577,55.64841867353835,Effective performance,UFC Fight Night: Allen vs. Costa
 Juan Diaz,2,Alatengheili,1,49.143448325433404,0.5258589862137973,50.41424807817924,Effective performance,UFC 334: Gane vs. Hokit
-Remco Pardoel,1,Alberta Cerra Leon,1,,0.5,,Outmatched performance,UFC 2: No Way Out
-Remco Pardoel,2,Orlando Wiet,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Remco Pardoel,1,Orlando Wiet,1,,0.5,,Outmatched performance,UFC 2: No Way Out
+Remco Pardoel,2,Alberta Cerra Leon,1,,0.5,,Outmatched performance,UFC 2: No Way Out
 Remco Pardoel,3,Royce Gracie,0,,0.59375,,Outmatched performance,UFC 2: No Way Out
 Remco Pardoel,4,Ryan Parker,1,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
 Remco Pardoel,5,Marco Ruas,0,,0.5,,Outmatched performance,UFC 7: The Brawl in Buffalo
@@ -11238,8 +11238,8 @@ Justin Scoggins,6,Ray Borg,1,53.039870577934074,0.5866748291950136,57.6370923008
 Justin Scoggins,7,Pedro Munhoz,0,46.66400785024436,0.45587017691096837,18.416008946086485,Outmatched performance,UFC Fight Night: Bader vs. Nogueira
 Justin Scoggins,8,Yuta Sasaki,0,50.58983911470657,0.4523426737548353,23.907577210213464,Ineffective performance,UFC Fight Night: Holm vs. Correia
 Justin Scoggins,9,Said Nurmagomedov,0,39.189097203327606,0.5,35.27018748299485,High-level competitive fight,UFC Fight Night: Dos Santos vs. Ivanov
-Dave Beneteau,1,Todd Medina,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
-Dave Beneteau,2,Asbel Cancio,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
+Dave Beneteau,1,Asbel Cancio,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
+Dave Beneteau,2,Todd Medina,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
 Dave Beneteau,3,Dan Severn,0,,0.59375,,Outmatched performance,UFC 5: The Return of the Beast
 Dave Beneteau,4,Oleg Taktarov,0,,0.5625,,Outmatched performance,UFC 6: Clash of the Titans
 Dave Beneteau,5,Oleg Taktarov,0,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
@@ -11755,8 +11755,8 @@ Julija Stoliarenko,8,Luana Carolina,0,40.992710364472146,0.5142483575744768,37.1
 Julija Stoliarenko,9,Gabriella Fernandes,0,41.10734090433009,0.4802853903708156,36.18619163507441,High-level competitive fight,UFC Fight Night: Dolidze vs. Hernandez
 Mark Kerr,1,Dan Bobish,1,,0.5,,Outmatched performance,UFC 14: Showdown
 Mark Kerr,2,Moti Horenstein,1,,0.5,,Outmatched performance,UFC 14: Showdown
-Mark Kerr,3,Dwayne Cason,1,,0.5,,Outmatched performance,UFC 15: Collision Course
-Mark Kerr,4,Greg Stott,1,,0.5,,Outmatched performance,UFC 15: Collision Course
+Mark Kerr,3,Greg Stott,1,,0.5,,Outmatched performance,UFC 15: Collision Course
+Mark Kerr,4,Dwayne Cason,1,,0.5,,Outmatched performance,UFC 15: Collision Course
 Rob Broughton,1,Vinicius Queiroz,1,52.43591658763987,0.5,52.43591658763987,Effective performance,UFC 120: Bisping vs Akiyama
 Rob Broughton,2,Travis Browne,0,39.982111868167024,0.5258840934216096,37.0188014001392,High-level competitive fight,UFC 135: Jones vs Rampage
 Rob Broughton,3,Philip De Fries,0,46.78566916534143,0.5,42.10710224880729,High-level competitive fight,UFC 138: Leben vs Munoz
@@ -13751,13 +13751,13 @@ Tai Tuivasa,19,Robelis Despaigne,0,47.92012065281614,0.4700193059933222,41.69143
 Dan Severn,1,Anthony Macias,1,,0.5,,Outmatched performance,UFC 4: Revenge of the Warriors
 Dan Severn,2,Marcus Bossett,1,,0.5,,Outmatched performance,UFC 4: Revenge of the Warriors
 Dan Severn,3,Royce Gracie,0,,0.71875,,Outmatched performance,UFC 4: Revenge of the Warriors
-Dan Severn,4,Dave Beneteau,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
+Dan Severn,4,Joe Charles,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
 Dan Severn,5,Oleg Taktarov,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
-Dan Severn,6,Joe Charles,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
+Dan Severn,6,Dave Beneteau,1,,0.5,,Outmatched performance,UFC 5: The Return of the Beast
 Dan Severn,7,Ken Shamrock,0,,0.53125,,Outmatched performance,UFC 6: Clash of the Titans
-Dan Severn,8,David Abbott,1,,0.5625,,Outmatched performance,UFC - Ultimate Ultimate '95
+Dan Severn,8,Oleg Taktarov,1,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
 Dan Severn,9,Paul Varelans,1,,0.53125,,Outmatched performance,UFC - Ultimate Ultimate '95
-Dan Severn,10,Oleg Taktarov,1,,0.625,,Outmatched performance,UFC - Ultimate Ultimate '95
+Dan Severn,10,David Abbott,1,,0.5625,,Outmatched performance,UFC - Ultimate Ultimate '95
 Dan Severn,11,Ken Shamrock,1,,0.5625,,Outmatched performance,UFC 9: Motor City Madness
 Dan Severn,12,Mark Coleman,0,,0.65625,,Outmatched performance,UFC 12: Judgement Day
 Dan Severn,13,Pedro Rizzo,0,37.310457747302735,0.5620011652843611,3.7089127291204758,Outmatched performance,UFC 27: Ultimate Bad Boyz
@@ -14509,8 +14509,8 @@ Eugene Jackson,4,Jeremy Horn,0,38.415251814254844,0.537515678341899,10.884503372
 Eugene Jackson,5,Ricardo Almeida,0,50.865239992973954,0.5,12.512849038271593,Outmatched performance,UFC 33: Victory in Vegas
 Eugene Jackson,6,Keith Rockel,1,41.614734196115705,0.5,41.614734196115705,High-level competitive fight,UFC 35: Throwdown
 Eugene Jackson,7,Mark Weir,0,24.795075399453435,0.5,0.24795075399453437,Outmatched performance,UFC 38: Brawl at the Hall
-Pat Miletich,1,Chris Brennan,1,,0.5,,Outmatched performance,UFC 16: Battle in the Bayou
-Pat Miletich,2,Townsend Saunders,1,,0.5,,Outmatched performance,UFC 16: Battle in the Bayou
+Pat Miletich,1,Townsend Saunders,1,,0.5,,Outmatched performance,UFC 16: Battle in the Bayou
+Pat Miletich,2,Chris Brennan,1,,0.5,,Outmatched performance,UFC 16: Battle in the Bayou
 Pat Miletich,3,Mikey Burnett,1,,0.5,,Outmatched performance,UFC - Ultimate Brazil
 Pat Miletich,4,Jorge Patino,1,,0.5,,Outmatched performance,UFC 18: The Road to the Heavyweight Title
 Pat Miletich,5,Andre Pederneiras,1,43.895284188392466,0.5,43.895284188392466,High-level competitive fight,UFC 21: Return of the Champions
@@ -17760,8 +17760,8 @@ Josh Emmett,16,Youssef Zalal,0,,0.5635795442426831,,Outmatched performance,UFC 3
 Josh Emmett,17,Kevin Vallejos,0,34.59455877419561,0.5882799989684218,8.091422820623094,Outmatched performance,UFC Fight Night: Emmett vs. Vallejos
 Torrez Finney,1,Robert Valentin,1,59.72428247103791,0.5,59.72428247103791,Clear elite performance,UFC Fight Night: Emmett vs. Murphy
 Torrez Finney,2,Jacob Malkoun,0,37.55312838405402,0.5278750696685182,34.844611615624935,High-level competitive fight,UFC 325: Volkanovski vs. Lopes 2
-Gary Goodridge,1,Paul Herrera,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
-Gary Goodridge,2,Jerry Bohlander,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
+Gary Goodridge,1,Jerry Bohlander,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
+Gary Goodridge,2,Paul Herrera,1,,0.5,,Outmatched performance,UFC 8: David vs Goliath
 Gary Goodridge,3,Don Frye,0,,0.5,,Outmatched performance,UFC 8: David vs Goliath
 Gary Goodridge,4,Mark Schultz,0,,0.5,,Outmatched performance,UFC 9: Motor City Madness
 Gary Goodridge,5,John Campetella,1,,0.5,,Outmatched performance,UFC 10: The Tournament
