@@ -1436,3 +1436,68 @@ export async function getPundit(id: number): Promise<PunditProfile> {
   if (!res.ok) throw new Error("Could not load this pundit");
   return res.json();
 }
+
+// ---- Pundit applications ----
+export type PunditApplication = {
+  id: number;
+  channel_id: string;
+  channel_title: string | null;
+  code: string;
+  status: "unverified" | "pending" | "approved" | "rejected";
+};
+
+async function jsonOrThrow<T>(res: Response, fallback: string): Promise<T> {
+  if (res.status === 401) throw new AuthError("Not authenticated");
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || fallback);
+  }
+  return res.json() as Promise<T>;
+}
+
+export async function getMyPunditApplication(): Promise<{ application: PunditApplication | null; is_pundit: boolean }> {
+  const res = await fetch(`${BASE_URL}/api/pundit-application`, { credentials: "include" });
+  return jsonOrThrow(res, "Could not load your application");
+}
+
+export async function applyForPundit(channel: string): Promise<{ application: PunditApplication }> {
+  const res = await fetch(`${BASE_URL}/api/pundit-application`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ channel }),
+  });
+  return jsonOrThrow(res, "Could not start your application");
+}
+
+export async function verifyPunditApplication(): Promise<{ application: PunditApplication }> {
+  const res = await fetch(`${BASE_URL}/api/pundit-application/verify`, { method: "POST", credentials: "include" });
+  return jsonOrThrow(res, "Could not check your channel");
+}
+
+// admin: the token is the same secret the cron jobs send
+export type AdminPunditApplication = PunditApplication & {
+  user_id: number;
+  username: string;
+  avatar: string | null;
+  subscribers: number | null;
+  videos: number | null;
+  claims_pundit: string | null;   // an existing tracked pundit this would take over
+};
+
+const adminHeaders = (token: string) => ({ "x-settle-token": token });
+
+export async function adminListPunditApplications(token: string): Promise<AdminPunditApplication[]> {
+  const res = await fetch(`${BASE_URL}/api/admin/pundit-applications`, { headers: adminHeaders(token) });
+  if (res.status === 401) throw new Error("Wrong admin token");
+  return (await jsonOrThrow<{ applications: AdminPunditApplication[] }>(res, "Could not load applications")).applications;
+}
+
+export async function adminDecidePunditApplication(token: string, id: number, decision: "approve" | "reject"): Promise<void> {
+  const res = await fetch(`${BASE_URL}/api/admin/pundit-applications/${id}/${decision}`, {
+    method: "POST",
+    headers: adminHeaders(token),
+  });
+  if (res.status === 401) throw new Error("Wrong admin token");
+  await jsonOrThrow(res, `Could not ${decision}`);
+}

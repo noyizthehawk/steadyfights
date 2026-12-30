@@ -69,6 +69,8 @@ UFC_API_KEY = os.getenv("UFC_API_KEY")
 client = ApifyClient(UFC_API_KEY)
 
 EMAIL_FROM = os.getenv("EMAIL_FROM")
+# where "someone verified a pundit application" emails go (your inbox); unset = no email
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL")
 
 # Cloudflare R2 (S3-compatible) for avatar uploads. R2_PUBLIC_URL is the bucket's
 # public base (e.g. https://pub-xxxx.r2.dev) used to build the stored image URL.

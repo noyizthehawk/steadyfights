@@ -96,6 +96,24 @@ class NotableExtraction(Base):
     __table_args__ = (UniqueConstraint("user_id", "event_id", name="uq_notable_extraction"),)
 
 
+class PunditApplication(Base):
+    """A YouTuber asking to become a pundit. They prove the channel is theirs
+    by putting `code` in its description (status unverified -> pending), then
+    an admin approves or rejects. One application per account."""
+
+    __tablename__ = "pundit_applications"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, unique=True)
+    channel_id = Column(String, nullable=False, index=True)
+    channel_title = Column(String, nullable=True)
+    code = Column(String, nullable=False)
+    status = Column(String, nullable=False, default="unverified")  # unverified | pending | approved | rejected
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    verified_at = Column(DateTime, nullable=True)
+    decided_at = Column(DateTime, nullable=True)
+
+
 class Friendship(Base):
     """A friend relationship between two users. One row covers the whole
     lifecycle: 'pending' when invited, 'accepted' once accepted. Declining just

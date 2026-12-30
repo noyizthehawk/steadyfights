@@ -74,6 +74,53 @@ def fetch_channel_avatar(channel_id: str) -> str | None:
         return None
 
 
+def fetch_channel(channel_id: str) -> dict | None:
+    """Title, description, picture and public counts for one channel, or None.
+    The description is how an applicant proves the channel is theirs."""
+    if not (YOUTUBE_API_KEY and channel_id):
+        return None
+    try:
+        resp = requests.get(_CHANNELS_API, params={
+            "part": "snippet,statistics",
+            "id": channel_id,
+            "key": YOUTUBE_API_KEY,
+        }, timeout=10)
+        resp.raise_for_status()
+        items = resp.json().get("items", [])
+        if not items:
+            return None
+        snip = items[0].get("snippet") or {}
+        stats = items[0].get("statistics") or {}
+        thumbs = snip.get("thumbnails") or {}
+        best = thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}
+        return {
+            "id": channel_id,
+            "title": snip.get("title"),
+            "description": snip.get("description") or "",
+            "avatar": best.get("url"),
+            "subscribers": None if stats.get("hiddenSubscriberCount") else int(stats.get("subscriberCount") or 0),
+            "videos": int(stats.get("videoCount") or 0),
+        }
+    except Exception:
+        return None
+
+
+_CHANNEL_IN_URL = re.compile(r"(UC[A-Za-z0-9_-]{22})")
+_HANDLE_IN_URL = re.compile(r"@([A-Za-z0-9._-]{3,30})")
+
+
+def channel_id_from_input(text: str) -> str | None:
+    """A channel id from whatever someone pastes: a UC id, a /channel/ link,
+    an @handle or a youtube.com/@handle link."""
+    text = (text or "").strip()
+    m = _CHANNEL_IN_URL.search(text)
+    if m:
+        return m.group(1)
+    m = _HANDLE_IN_URL.search(text)
+    handle = m.group(1) if m else (text if re.fullmatch(r"[A-Za-z0-9._-]{3,30}", text) else None)
+    return resolve_channel_id(handle) if handle else None
+
+
 def fetch_channel_uploads(channel_id: str, limit: int = 30) -> list[dict]:
     """Recent uploads (parsed, unfiltered) for ONE channel, newest first — used
     to match a prediction video to an event. Raises on API failure."""

@@ -28,6 +28,8 @@ import CoinsCancelPage from "./pages/CoinsCancelPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import PunditsPage from "./pages/PunditsPage";
 import PunditPage from "./pages/PunditPage";
+import BecomePunditPage from "./pages/BecomePunditPage";
+import AdminPunditsPage from "./pages/AdminPunditsPage";
 import { me, logout } from "./api";
 import Footer from "./components/Footer";
 import { LogoMark } from "./components/Logo";
@@ -226,6 +228,8 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/pundits" element={<PunditsPage />} />
         <Route path="/pundits/:id" element={<PunditPage />} />
+        <Route path="/become-a-pundit" element={<BecomePunditPage />} />
+        <Route path="/admin/pundits" element={<AdminPunditsPage />} />
       </Routes>
 
       <Footer />

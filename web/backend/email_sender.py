@@ -121,6 +121,41 @@ def friend_request_email(from_username: str) -> tuple[str, str]:
     return f"{from_username} sent you a friend request", html
 
 
+def pundit_application_email(username: str, channel_title: str) -> tuple[str, str]:
+    """To the admin: a channel has been verified and is waiting for a decision."""
+    base = FRONTEND_URL.rstrip("/")
+    html = render(
+        preheader=f"{channel_title} wants a pundit page.",
+        eyebrow="Pundit application",
+        heading=f"{escape(channel_title)} wants in.",
+        body=(
+            f"<strong style=\"color:#ffffff;\">{escape(username)}</strong> proved they own "
+            f"<strong style=\"color:#ffffff;\">{escape(channel_title)}</strong> and is waiting for you to approve or reject them."
+        ),
+        cta_label="Review applications",
+        cta_url=f"{base}/admin/pundits",
+    )
+    return f"Pundit application: {channel_title}", html
+
+
+def pundit_approved_email(username: str, user_id: int) -> tuple[str, str]:
+    """To the YouTuber: they're on the table."""
+    base = FRONTEND_URL.rstrip("/")
+    html = render(
+        preheader="Your pundit page is live.",
+        eyebrow="You're a pundit",
+        heading=f"You're on the table, {escape(username)}.",
+        body=(
+            "Your pundit page is live. Every prediction video you post gets read, and "
+            "every pick is graded after the fights, so your record builds itself. "
+            "Share your page and let your viewers see how you stack up."
+        ),
+        cta_label="See your page",
+        cta_url=f"{base}/pundits/{user_id}",
+    )
+    return "Your SteadyFights pundit page is live", html
+
+
 # ---- sending ---------------------------------------------------------------
 
 async def send_email(to: str, subject: str, html: str) -> dict:

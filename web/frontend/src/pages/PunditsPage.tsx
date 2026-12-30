@@ -4,6 +4,7 @@ import { getPundits, type PunditHub, type PunditVideo } from "../api";
 import { Avatar } from "../components/Avatar";
 import { VideoFacade } from "../components/VideoFacade";
 import { lastName } from "../components/BoutBrainRecord";
+import { DotLink } from "../components/DotLink";
 
 const DISPLAY = { fontFamily: "var(--font-display)" };
 const RUNDOWN = { fontFamily: "var(--font-rundown)" };
@@ -43,8 +44,11 @@ export default function PunditsPage() {
   return (
     <div className="page text-left" style={{ maxWidth: "72rem" }}>
       <h1 className="mb-1 text-2xl text-white" style={DISPLAY}>Pundits</h1>
-      <div className="mb-6 text-sm italic text-zinc-400" style={RUNDOWN}>
-        Every pick from their prediction videos, graded.
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="text-sm italic text-zinc-400" style={RUNDOWN}>
+          Every pick from their prediction videos, graded.
+        </div>
+        <DotLink to="/become-a-pundit" label="Make prediction videos? Get your page" />
       </div>
 
       {error && <p className="error">{error}</p>}
